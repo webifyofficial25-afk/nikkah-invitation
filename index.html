@@ -394,7 +394,7 @@
     <svg class="orn rv"><use href="#ornament"/></svg>
     <div class="scratch-wrap rv zoom">
       <div class="under">
-        <svg viewBox="0 0 270 248"><path d="M135,240 C60,186 6,140 6,80 A64,64 0 0 1 135,46 A64,64 0 0 1 264,80 C264,140 210,186 135,240Z" fill="#fffaf1" stroke="url(#gGold)" stroke-width="2"/></svg>
+        <svg viewBox="0 0 270 248"><path d="M135,238 C135,238 10,168 10,88 C10,40 48,12 85,12 C110,12 128,28 135,44 C142,28 160,12 185,12 C222,12 260,40 260,88 C260,168 135,238 135,238Z" fill="#fffaf1" stroke="url(#gGold)" stroke-width="2"/></svg>
         <div class="info"><div class="inv">You're invited!</div><div class="d">2 JANUARY 2027</div><div class="w">Saturday</div><div class="t">4:00 PM</div></div>
       </div>
       <canvas id="scratch" width="540" height="496"></canvas>
@@ -530,12 +530,12 @@ function petalBurst(n){const app=document.querySelector(".app").getBoundingClien
 /* ---------- scratch heart ---------- */
 (function(){
   const c=document.getElementById("scratch"),ctx=c.getContext("2d"),W=c.width,H=c.height,sx=W/270,sy=H/248;
-  const heart=new Path2D("M135,240 C60,186 6,140 6,80 A64,64 0 0 1 135,46 A64,64 0 0 1 264,80 C264,140 210,186 135,240Z");
+  const heart=new Path2D("M135,238 C135,238 10,168 10,88 C10,40 48,12 85,12 C110,12 128,28 135,44 C142,28 160,12 185,12 C222,12 260,40 260,88 C260,168 135,238 135,238Z");
   function paint(){ctx.save();ctx.scale(sx,sy);
     const g=ctx.createRadialGradient(105,80,8,135,130,175);g.addColorStop(0,"#b2bc97");g.addColorStop(.55,"#7f8c68");g.addColorStop(1,"#56644a");
     ctx.fillStyle=g;ctx.fill(heart);ctx.clip(heart);
     for(let i=0;i<3000;i++){ctx.fillStyle=`rgba(255,240,200,${Math.random()*.6})`;ctx.fillRect(Math.random()*270,Math.random()*248,Math.random()*1.6,Math.random()*1.6);}
-    ctx.strokeStyle="rgba(240,220,160,.6)";ctx.lineWidth=1.2;ctx.stroke(new Path2D("M135,226 C66,176 18,134 18,82 A54,54 0 0 1 135,58 A54,54 0 0 1 252,82 C252,134 204,176 135,226Z"));
+    ctx.strokeStyle="rgba(240,220,160,.6)";ctx.lineWidth=1.2;ctx.stroke(new Path2D("M135,224 C135,224 22,160 22,90 C22,50 54,24 86,24 C108,24 126,38 135,57 C144,38 162,24 184,24 C216,24 248,50 248,90 C248,160 135,224 135,224Z"));
     ctx.fillStyle="rgba(255,248,228,.92)";ctx.textAlign="center";ctx.font="600 11px Cinzel, serif";ctx.fillText("SCRATCH HERE",135,128);
     ctx.font="italic 15px 'Cormorant Garamond', serif";ctx.fillText("to reveal the date",135,148);ctx.restore();}
   document.fonts.ready.then(paint);paint();
