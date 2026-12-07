@@ -8,38 +8,40 @@
 <meta property="og:title" content="Nikkah · Tayyab Naeem & Maliha Nadeem">
 <meta property="og:description" content="Saturday, 2 January 2027 · 4:00 PM · Crystal Banquet Hall, Faisalabad">
 <meta property="og:image" content="assets/couple.png">
-<meta name="theme-color" content="#5f6d4d">
+<meta name="theme-color" content="#0c3326">
 
 
 <link rel="stylesheet" href="fonts.css">
 <style>
   :root{
-    --sage:#76845f; --sage-d:#5b6a48; --sage-dd:#37432d;
-    --cream:#f9f4ea; --cream-2:#f2e9d9; --champ:#e6d6b8;
-    --ink:#4a3d30; --ink-soft:#7a6955; --gold:#b08d4f; --gold-d:#8a6a2f; --gold-l:#dcc58f;
-    --goldtext:linear-gradient(100deg,#8a6a2f 0%,#b9934a 30%,#f3dc9c 46%,#fff3cf 50%,#f3dc9c 54%,#b9934a 70%,#8a6a2f 100%);
+    --sage:#1d5a43; --sage-d:#134634; --sage-dd:#0c3326; --em:#155a42;
+    --cream:#fdf9f0; --cream-2:#f6eedd; --champ:#efe2c6;
+    --ink:#22302a; --ink-soft:#56605a; --gold:#b8913f; --gold-d:#8f6b22; --gold-l:#e3c67f;
+    --goldtext:linear-gradient(100deg,#c9a04a 0%,#e8cd85 30%,#fff1c4 46%,#ffffff 50%,#fff1c4 54%,#e8cd85 70%,#c9a04a 100%);
+    --emtext:linear-gradient(100deg,#0c3326 0%,#155a42 36%,#2c7a5c 46%,#c9a24e 50%,#2c7a5c 54%,#155a42 64%,#0c3326 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
-  body{background:#22281d;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.6;overflow-x:hidden}
+  body{background:#061a13;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.6;overflow-x:hidden}
   body.locked{overflow:hidden;height:100vh}
   .app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 80px rgba(0,0,0,.55)}
   .deco{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700}
   .cinzel{font-family:'Cinzel',serif}
   .caps{font-family:'Cinzel',serif;letter-spacing:.24em;text-transform:uppercase}
   .arabic{font-family:'Amiri',serif;direction:rtl}
-  .gold-text{background:var(--goldtext);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  .gold-text{background:var(--emtext);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
   @keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+  #verse .gold-text,#closing .gold-text{background-image:var(--goldtext)}
   section{position:relative;padding:80px 30px;text-align:center;z-index:2}
   .pattern-bg{position:absolute;inset:0;opacity:.07;pointer-events:none;z-index:-1}
   .sec-title{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size:30px;letter-spacing:.06em;line-height:1.2}
-  .sec-kicker{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.38em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+  .sec-kicker{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.38em;color:var(--gold-d);text-transform:uppercase;margin-bottom:10px}
   .orn{display:block;width:220px;height:28px;margin:14px auto}
   .orn path,.orn circle{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 2s ease}
   .in .orn path,.orn.in path,.orn.in circle,.in .orn circle{stroke-dashoffset:0}
-  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#45523a,#323d29);color:#f6efdf;border:1px solid #6f7d5a;border-radius:999px;
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#1f6249,#0c3326);color:#fbf3dc;border:1px solid #d4b468;border-radius:999px;
        padding:14px 26px;font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
-       box-shadow:0 8px 22px rgba(55,67,45,.32),inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;position:relative;overflow:hidden}
+       box-shadow:0 8px 22px rgba(12,51,38,.35),inset 0 0 0 3px #0c3326,inset 0 0 0 4px rgba(227,198,127,.45);cursor:pointer;position:relative;overflow:hidden}
   .btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.35),transparent);animation:sweep 3.5s ease-in-out infinite}
   @keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
   .btn svg{width:16px;height:16px}
@@ -56,7 +58,7 @@
   /* ---------- GATE ---------- */
   #gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;perspective:1800px}
   #gate .wrap{position:relative;width:100%;max-width:440px;height:100%}
-  .door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at 50% 45%,#86946c,#6c7a55 70%,#5d6a48);overflow:hidden;
+  .door{position:absolute;top:0;bottom:0;width:50%;background:radial-gradient(ellipse at 50% 45%,#1f6249,#0f3d2e 65%,#082a1f);overflow:hidden;
         transition:transform 1.7s cubic-bezier(.7,0,.25,1);backface-visibility:hidden}
   .door svg.pat{position:absolute;inset:0;width:100%;height:100%}
   .door.l{left:0;transform-origin:left center}.door.r{right:0;transform-origin:right center}
@@ -69,21 +71,26 @@
   .door.l .knob{right:28px}.door.r .knob{left:28px}
   #gate.open .door.l{transform:rotateY(-108deg)}
   #gate.open .door.r{transform:rotateY(108deg)}
-  #gate .top-text{position:absolute;top:9%;left:0;right:0;text-align:center;z-index:3;color:#f3ead4;transition:opacity .6s}
-  #gate .top-text .arabic{font-size:26px;color:#f0dba4}
-  #gate .top-text .caps{font-size:10px;margin-top:6px;opacity:.85}
+  #gate .top-text{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;z-index:3;color:#fbf3dc;transition:opacity .6s;
+    padding:14px 26px 12px;background:radial-gradient(ellipse at 50% 40%,#13493a,#0a2c21);border:1px solid #d4b468;border-radius:14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 0 0 4px #0a2c21,inset 0 0 0 5px rgba(227,198,127,.45)}
+  #gate .top-text .arabic{font-size:26px;color:#f3dc9c;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+  #gate .top-text .caps{font-size:10px;margin-top:6px;letter-spacing:.2em;color:#fbf3dc}
   #gate.open .top-text{opacity:0}
-  #seal{position:absolute;left:50%;top:50%;width:210px;height:262px;cursor:pointer;z-index:3;transform:translate(-50%,-50%);
+  #seal{position:absolute;left:50%;top:50%;width:244px;height:304px;cursor:pointer;z-index:3;transform:translate(-50%,-50%);
         transition:transform .9s ease,opacity .6s ease}
   #seal .inner{width:100%;height:100%;animation:breathe 3s ease-in-out infinite;position:relative}
   #gate.open #seal{opacity:0;transform:translate(-50%,-50%) scale(1.3)}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-  #seal .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:22px}
-  #seal .mono{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:36px;line-height:1;letter-spacing:.04em}
-  #seal .small{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;margin-top:9px;color:var(--ink-soft)}
-  #seal .tap{position:absolute;bottom:-56px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.34em;color:#f4ecd8;animation:blink 2s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
-  #seal .ring{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;border:1px solid rgba(240,219,164,.5);animation:ripple 2.6s ease-out infinite}
+  #seal .inner svg{width:100%;height:100%;display:block}
+  #seal .txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:34px}
+  #seal .mono{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:30px;line-height:1;letter-spacing:0;white-space:nowrap}
+  #seal .mono i{font-style:normal;color:var(--gold);font-size:24px;margin:0 6px;-webkit-text-fill-color:var(--gold)}
+  #seal .small{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.16em;margin-top:9px;color:#3f4d45;white-space:nowrap}
+  #seal .tap{position:absolute;bottom:-62px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'Cinzel',serif;font-size:11px;font-weight:600;letter-spacing:.3em;color:#fbf3dc;
+    padding:9px 18px 9px 22px;background:#0a2c21;border:1px solid #d4b468;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.4);animation:blink 2s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:.75}50%{opacity:1}}
+  #seal .ring{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;border:1px solid rgba(240,219,164,.5);animation:ripple 2.6s ease-out infinite}
   @keyframes ripple{from{transform:scale(.7);opacity:.9}to{transform:scale(1.25);opacity:0}}
   #curtains{position:fixed;inset:0;z-index:40;display:flex;justify-content:center;pointer-events:none}
   #curtains .wrap{position:relative;width:100%;max-width:440px;height:100%}
@@ -108,10 +115,10 @@
   @keyframes flicker{0%,100%{opacity:.85}45%{opacity:1}60%{opacity:.7}}
   .moon{position:absolute;top:128px;left:50%;margin-left:-14px;width:28px;height:28px;z-index:4}
   .hero-inner{position:relative;z-index:4;padding:118px 40px 0}
-  .hero-inner .arabic{font-size:28px;color:var(--gold-d);line-height:1.6}
-  .kicker{font-size:11px;margin-top:10px;color:var(--gold)}
+  .hero-inner .arabic{font-size:28px;color:var(--em);line-height:1.6}
+  .kicker{font-size:11px;margin-top:10px;color:var(--gold-d)}
   .getting{font-size:23px;font-style:italic;color:var(--ink-soft);margin-top:6px}
-  .fullname{font-family:'Cinzel',serif;font-weight:600;font-size:31px;line-height:1.2;letter-spacing:.04em;white-space:nowrap;margin-top:2px}
+  .fullname{font-family:'Cinzel',serif;font-weight:600;font-size:28px;line-height:1.2;letter-spacing:.04em;white-space:nowrap;margin-top:2px}
   .amp{font-family:'Cinzel Decorative',serif;font-size:34px;line-height:1;margin:10px 0 8px;color:var(--gold)}
   .hero-date{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:14px;font-family:'Cinzel',serif;color:var(--ink)}
   .hero-date .side{font-size:11px;letter-spacing:.26em;border-top:1px solid var(--gold-l);border-bottom:1px solid var(--gold-l);padding:7px 4px;width:96px}
@@ -139,27 +146,27 @@
 
   /* ---------- MESSAGE ---------- */
   #message p{font-size:21px;font-style:italic;line-height:1.65}
-  #message .names-inline{font-family:'Cinzel',serif;font-style:normal;font-weight:600;font-size:18px;letter-spacing:.06em;color:var(--gold-d)}
+  #message .names-inline{font-family:'Cinzel',serif;font-style:normal;font-weight:600;font-size:18px;letter-spacing:.06em;color:var(--em)}
 
   /* ---------- DATE ---------- */
   #date{background:linear-gradient(180deg,var(--cream),#f3eadb)}
-  .scratch-wrap{position:relative;width:270px;height:248px;margin:28px auto 26px;filter:drop-shadow(0 12px 18px rgba(70,80,50,.22))}
+  .scratch-wrap{position:relative;width:270px;height:248px;margin:28px auto 26px;filter:drop-shadow(0 12px 18px rgba(12,51,38,.3))}
   .scratch-wrap .under{position:absolute;inset:0}
   .scratch-wrap .under svg{position:absolute;inset:0;width:100%;height:100%}
   .scratch-wrap .info{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4px}
   .info .inv{font-style:italic;font-size:18px;color:var(--ink-soft)}
-  .info .d{font-family:'Cinzel',serif;font-weight:600;font-size:20px;letter-spacing:.06em;color:var(--ink);margin-top:2px}
+  .info .d{font-family:'Cinzel',serif;font-weight:600;font-size:20px;letter-spacing:.06em;color:var(--em);margin-top:2px}
   .info .w{font-size:17px;font-style:italic;color:var(--ink-soft)}
   .info .t{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.24em;margin-top:4px;color:var(--gold-d)}
   #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1s ease}
   #scratch.done{opacity:0;pointer-events:none}
   .hint{font-size:16px;font-style:italic;color:var(--ink-soft);margin:-10px 0 22px;transition:opacity .5s}
   .countdown{display:flex;justify-content:center;gap:9px;margin-top:24px}
-  .countdown div{width:70px;padding:14px 0 9px;background:linear-gradient(180deg,#fffdf8,#f7efe1);border:1px solid var(--gold-l);border-radius:12px;
-                 box-shadow:0 6px 16px rgba(120,95,60,.1),inset 0 0 0 3px #fffaf1,inset 0 0 0 4px rgba(220,197,143,.5)}
-  .countdown b{display:block;font-family:'Cinzel',serif;font-size:26px;font-weight:600;line-height:1.1;color:var(--sage-dd);transition:transform .35s}
+  .countdown div{width:70px;padding:14px 0 9px;background:linear-gradient(180deg,#1f6249,#0c3326);border:1px solid #d4b468;border-radius:12px;
+                 box-shadow:0 8px 18px rgba(12,51,38,.28),inset 0 0 0 3px #0e3a2b,inset 0 0 0 4px rgba(227,198,127,.4)}
+  .countdown b{display:block;font-family:'Cinzel',serif;font-size:26px;font-weight:600;line-height:1.1;color:#f3dc9c;transition:transform .35s}
   .countdown b.tick{transform:translateY(-4px) scale(1.08)}
-  .countdown span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--ink-soft);text-transform:uppercase}
+  .countdown span{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:#e9dfc6;text-transform:uppercase}
 
   /* ---------- PROGRAM ---------- */
   #program{background:var(--cream)}
@@ -168,8 +175,8 @@
   .timeline.in .line{transform:scaleY(1)}
   .ev{position:relative;padding:0 0 34px 68px}
   .ev:last-child{padding-bottom:0}
-  .ev .ic{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:#fffaf1;border:1px solid var(--gold-l);display:flex;align-items:center;justify-content:center;
-          box-shadow:0 0 0 5px var(--cream),0 6px 14px rgba(120,95,60,.12);color:var(--gold-d)}
+  .ev .ic{position:absolute;left:0;top:-4px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#22684d,#0c3326);border:1px solid #d4b468;display:flex;align-items:center;justify-content:center;
+          box-shadow:0 0 0 5px var(--cream),0 6px 14px rgba(12,51,38,.25);color:#f0d68f}
   .ev .ic svg{width:22px;height:22px}
   .ev h4{font-family:'Cinzel',serif;font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--ink)}
   .ev .tm{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.24em;color:var(--gold-d)}
@@ -198,8 +205,8 @@
   #closing .sig .amp2{font-family:'Cinzel Decorative',serif;color:var(--gold-l);font-size:22px;display:block}
   #closing footer{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;color:var(--gold-l);opacity:.75;margin-top:40px}
 
-  .fab{position:fixed;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:rgba(255,250,242,.94);border:1px solid var(--gold-l);
-       display:none;align-items:center;justify-content:center;color:var(--sage-dd);box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer}
+  .fab{position:fixed;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:#0c3326;border:1px solid #d4b468;
+       display:none;align-items:center;justify-content:center;color:#f0d68f;box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer}
   .fab svg{width:20px;height:20px}
   .petal{position:fixed;top:-20px;z-index:36;pointer-events:none;border-radius:14px 0 14px 0;background:linear-gradient(135deg,#fffdf7,#efe3cb);box-shadow:0 0 2px rgba(150,120,80,.35);animation:fall linear forwards}
   @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
@@ -223,8 +230,8 @@
       <path d="M-10,2 C-10,-10 4,-14 10,-6 C14,2 8,10 0,10 C-6,10 -8,6 -6,2 C-4,-2 2,-2 2,2" fill="none" stroke="#c6b088" stroke-width="1.8" stroke-linecap="round"/>
     </symbol>
     <symbol id="leaf" viewBox="-12 -24 24 48">
-      <path d="M0,-22 C13,-10 13,10 0,22 C-13,10 -13,-10 0,-22Z" fill="#8f9c78" stroke="#6f7d5c" stroke-width="1"/>
-      <path d="M0,-20 L0,20" stroke="#6f7d5c" stroke-width="1"/>
+      <path d="M0,-22 C13,-10 13,10 0,22 C-13,10 -13,-10 0,-22Z" fill="#2f7356" stroke="#174a37" stroke-width="1"/>
+      <path d="M0,-20 L0,20" stroke="#174a37" stroke-width="1"/>
     </symbol>
     <symbol id="bloom" viewBox="-12 -12 24 24">
       <g fill="#fffdf8" stroke="#e0d4bf" stroke-width=".6">
@@ -247,9 +254,9 @@
       <line x1="22" y1="128" x2="22" y2="140" stroke="url(#gGold)" stroke-width="1.2"/><circle cx="22" cy="142" r="2.5" fill="url(#gGold)"/>
     </symbol>
     <linearGradient id="silk" x1="0" x2="1">
-      <stop offset="0" stop-color="#e8dac2"/><stop offset=".12" stop-color="#f8f0e2"/><stop offset=".25" stop-color="#e0cfb2"/>
-      <stop offset=".38" stop-color="#f7eedf"/><stop offset=".52" stop-color="#e4d4b9"/><stop offset=".66" stop-color="#faf3e6"/>
-      <stop offset=".8" stop-color="#e2d1b4"/><stop offset=".92" stop-color="#f6ecde"/><stop offset="1" stop-color="#d9c7a7"/>
+      <stop offset="0" stop-color="#082a1f"/><stop offset=".12" stop-color="#1f6249"/><stop offset=".25" stop-color="#0c3326"/>
+      <stop offset=".38" stop-color="#226a4f"/><stop offset=".52" stop-color="#0d3829"/><stop offset=".66" stop-color="#236c50"/>
+      <stop offset=".8" stop-color="#0c3326"/><stop offset=".92" stop-color="#1c5c44"/><stop offset="1" stop-color="#072519"/>
     </linearGradient>
     <!-- islamic 8-point star lattice -->
     <pattern id="star" width="56" height="56" patternUnits="userSpaceOnUse">
@@ -283,15 +290,15 @@
 
 <!-- ====== GATE ====== -->
 <div id="gate"><div class="wrap">
-  <div class="door l"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".5"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
-  <div class="door r"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".5"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
+  <div class="door l"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".38"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
+  <div class="door r"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".38"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
   <div class="top-text"><div class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="caps">You are invited to a Nikkah</div></div>
   <div id="seal" role="button" aria-label="Open invitation">
     <div class="ring"></div>
     <div class="inner">
-      <svg viewBox="0 0 210 262" width="210" height="262">
+      <svg viewBox="0 0 210 262">
         <path d="M105,4 C126,18 147,10 158,29 C179,31 187,52 181,69 C200,84 198,109 185,122 C200,138 198,163 181,174 C189,195 177,218 158,220 C150,241 125,245 105,258 C85,245 60,241 52,220 C33,218 21,195 29,174 C12,163 10,138 25,122 C12,109 10,84 29,69 C23,52 31,31 52,29 C63,10 84,18 105,4Z"
-          fill="#f8f0e1" stroke="url(#gGold)" stroke-width="3"/>
+          fill="#fdf8ec" stroke="url(#gGold)" stroke-width="3"/>
         <path d="M105,22 C122,32 139,28 147,43 C163,47 167,61 163,74 C178,86 176,105 167,115 C178,129 176,148 163,156 C169,173 161,190 147,194 C139,211 122,215 105,224 C88,215 71,211 63,194 C49,190 41,173 47,156 C34,148 32,129 43,115 C34,105 32,86 47,74 C43,61 47,47 63,43 C71,28 88,32 105,22Z"
           fill="none" stroke="#d6bf8c" stroke-width="1"/>
         <g transform="translate(105,62)">
@@ -300,10 +307,10 @@
         </g>
       </svg>
       <div class="txt">
-        <div class="mono gold-text">T &amp; M</div>
+        <div class="mono"><span class="gold-text">T</span><i>&amp;</i><span class="gold-text">M</span></div>
         <div class="small">THE NIKKAH OF</div>
         <div class="small" style="margin-top:2px">TAYYAB &amp; MALIHA</div>
-        <div class="small" style="margin-top:8px;color:#8a6a2f">02 · 01 · 2027</div>
+        <div class="small" style="margin-top:8px;color:var(--gold-d)">02 · 01 · 2027</div>
       </div>
     </div>
     <div class="tap">TAP TO OPEN</div>
@@ -318,8 +325,8 @@
     <div class="valance">
       <svg viewBox="0 0 440 120" preserveAspectRatio="none">
         <rect width="440" height="12" fill="url(#gGold)"/>
-        <path d="M0,12 Q55,100 110,12 Q165,100 220,12 Q275,100 330,12 Q385,100 440,12 Z" fill="url(#silk)" stroke="#d3c09e"/>
-        <path d="M0,12 Q55,70 110,12 M110,12 Q165,70 220,12 M220,12 Q275,70 330,12 M330,12 Q385,70 440,12" fill="none" stroke="#dccaa9"/>
+        <path d="M0,12 Q55,100 110,12 Q165,100 220,12 Q275,100 330,12 Q385,100 440,12 Z" fill="url(#silk)" stroke="#c9a24e"/>
+        <path d="M0,12 Q55,70 110,12 M110,12 Q165,70 220,12 M220,12 Q275,70 330,12 M330,12 Q385,70 440,12" fill="none" stroke="rgba(227,198,127,.35)"/>
         <path d="M0,12 Q55,100 110,12 Q165,100 220,12 Q275,100 330,12 Q385,100 440,12" fill="none" stroke="url(#gGold)" stroke-width="1.5"/>
         <g fill="url(#gGold)"><circle cx="110" cy="16" r="6"/><circle cx="220" cy="16" r="6"/><circle cx="330" cy="16" r="6"/></g>
       </svg>
@@ -327,8 +334,8 @@
     <svg class="lantern l" viewBox="0 0 44 150"><use href="#lantern"/></svg>
     <svg class="lantern r" viewBox="0 0 44 150"><use href="#lantern"/></svg>
     <svg class="moon rv zoom" viewBox="0 0 28 28"><path d="M18,2 A12,12 0 1 0 26,20 A10,10 0 1 1 18,2Z" fill="url(#gGold)"/><path d="M24,6 l1,2.4 2.4,.2 -1.9,1.5 .7,2.4 -2.2,-1.4 -2.2,1.4 .7,-2.4 -1.9,-1.5 2.4,-.2z" fill="#d9bd7c"/></svg>
-    <svg class="side-drape l" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#d6c4a3"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="#dccaa8" fill="none"/></svg>
-    <svg class="side-drape r" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#d6c4a3"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="#dccaa8" fill="none"/></svg>
+    <svg class="side-drape l" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
+    <svg class="side-drape r" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
 
     <div class="hero-inner">
       <div class="arabic rv blur">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
@@ -533,10 +540,10 @@ function petalBurst(n){const app=document.querySelector(".app").getBoundingClien
   const c=document.getElementById("scratch"),ctx=c.getContext("2d"),W=c.width,H=c.height,sx=W/270,sy=H/248;
   const heart=new Path2D("M135,238 C135,238 10,168 10,88 C10,40 48,12 85,12 C110,12 128,28 135,44 C142,28 160,12 185,12 C222,12 260,40 260,88 C260,168 135,238 135,238Z");
   function paint(){ctx.save();ctx.scale(sx,sy);
-    const g=ctx.createRadialGradient(105,80,8,135,130,175);g.addColorStop(0,"#b2bc97");g.addColorStop(.55,"#7f8c68");g.addColorStop(1,"#56644a");
+    const g=ctx.createRadialGradient(105,80,8,135,130,175);g.addColorStop(0,"#2c7a5c");g.addColorStop(.55,"#145039");g.addColorStop(1,"#082a1f");
     ctx.fillStyle=g;ctx.fill(heart);ctx.clip(heart);
-    for(let i=0;i<3000;i++){ctx.fillStyle=`rgba(255,240,200,${Math.random()*.6})`;ctx.fillRect(Math.random()*270,Math.random()*248,Math.random()*1.6,Math.random()*1.6);}
-    ctx.strokeStyle="rgba(240,220,160,.6)";ctx.lineWidth=1.2;ctx.stroke(new Path2D("M135,224 C135,224 22,160 22,90 C22,50 54,24 86,24 C108,24 126,38 135,57 C144,38 162,24 184,24 C216,24 248,50 248,90 C248,160 135,224 135,224Z"));
+    for(let i=0;i<3000;i++){ctx.fillStyle=`rgba(240,210,130,${Math.random()*.75})`;ctx.fillRect(Math.random()*270,Math.random()*248,Math.random()*1.6,Math.random()*1.6);}
+    ctx.strokeStyle="rgba(233,205,133,.9)";ctx.lineWidth=1.4;ctx.stroke(new Path2D("M135,224 C135,224 22,160 22,90 C22,50 54,24 86,24 C108,24 126,38 135,57 C144,38 162,24 184,24 C216,24 248,50 248,90 C248,160 135,224 135,224Z"));
     ctx.fillStyle="rgba(255,248,228,.92)";ctx.textAlign="center";ctx.font="600 11px Cinzel, serif";ctx.fillText("SCRATCH HERE",135,128);
     ctx.font="italic 15px 'Cormorant Garamond', serif";ctx.fillText("to reveal the date",135,148);ctx.restore();}
   document.fonts.ready.then(paint);paint();
