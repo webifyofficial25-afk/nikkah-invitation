@@ -273,9 +273,16 @@
   #gate.open .gstage{opacity:0}
   #cur{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   #cur path{stroke-linejoin:round;stroke-linecap:round}
-  #gate .top-text{top:16px;z-index:4;transition:opacity .7s ease 2.1s,transform .9s ease 2.1s}
+  #gate .top-text{top:16px;z-index:4;transition:opacity .7s ease 2.7s,transform .9s ease 2.7s}
+  #entry{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
+  #entry .ly{transform-box:view-box;transition:transform 1.15s cubic-bezier(.55,0,.35,1) calc(var(--i)*70ms),opacity .45s ease calc(.5s + var(--i)*70ms)}
+  #entry .bg{transition:opacity .5s ease .25s}
+  #entry .hint{animation:tagPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+  #gate.open #entry .ly{transform:scale(calc(2.4 + var(--i)*.5));opacity:0}
+  #gate.open #entry .bg,#gate.open #entry .hint{opacity:0;transition:opacity .4s ease}
+  #gate.entered #entry{display:none}
   #gate.open .top-text{opacity:0;transform:translate(-50%,-30px)}
-  #val{transition:transform 1s cubic-bezier(.6,0,.4,1) 2.1s}
+  #val{transition:transform 1s cubic-bezier(.6,0,.4,1) 2.7s}
   #gate.open #val{transform:translateY(-170px)}
   #tie g{transform-box:fill-box;transform-origin:50% 0}
   #tie .glow{transform-origin:50% 50%;animation:tieGlow 2.6s ease-in-out infinite}
@@ -403,6 +410,7 @@
     </defs>
     <g id="bL"></g><g id="bR"></g><g id="cL"></g><g id="cR"></g><g id="val"></g><g id="tie"></g>
   </svg>
+  <svg id="entry" preserveAspectRatio="none"></svg>
   <div class="top-text"><div class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="caps">You are invited to a Nikkah</div></div>
 </div></div>
 
@@ -700,18 +708,40 @@ function drawStatic(){
      <rect x="${CX-62}" y="${tagY+4}" width="124" height="34" rx="17" fill="none" stroke="#e8cd85" stroke-opacity=".45" stroke-width=".7"/>
      <text x="${CX}" y="${tagY+25.5}" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="2.6" fill="#f3dc9c">TAP TO OPEN</text></g>`;
 }
+function archP(cx,base,w,spring,ah,n=7,cusp=.55){const x0=cx-w/2,k=.82,pts=[];
+  for(let i=0;i<=n;i++){const t=i/n;pts.push([x0+(w/2)*(1-Math.cos(t*Math.PI/2)),spring-ah*Math.sin(t*Math.PI/2*k)/Math.sin(Math.PI/2*k)]);}
+  let d=`M${x0},${base}L${x0},${spring}`;const sc=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])*cusp;return `A${L.toFixed(1)},${L.toFixed(1)} 0 0 1 ${b[0].toFixed(1)},${b[1].toFixed(1)}`};
+  for(let i=1;i<pts.length;i++)d+=sc(pts[i-1],pts[i]);const R=pts.slice().reverse().map(p=>[2*cx-p[0],p[1]]);
+  for(let i=1;i<R.length;i++)d+=sc(R[i-1],R[i]);return d+`L${cx+w/2},${base}Z`;}
+function drawEntry(){const{W,H,CX}=G,sx=W/390,sy=H/844,e=document.getElementById("entry");
+  e.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const L=[[370,370,220,'#7a2434'],[318,396,200,'#5f1a28'],[270,422,180,'#4a1220'],[224,450,158,'#3a0c17'],[180,478,136,'#2e0a13']];
+  const oy=(H*.6).toFixed(0);
+  let h=`<defs><pattern id="girihE" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke-width=".8"><rect x="12" y="12" width="20" height="20"/><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"/><path d="M0 0L8 8M44 0L36 8M0 44L8 36M44 44L36 36M22 0V7.9M22 44V36.1M0 22H7.9M44 22H36.1"/></g></pattern>
+   <filter id="shE" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>
+   <radialGradient id="glowE" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff0c2"/><stop offset=".35" stop-color="#e9b860"/><stop offset=".7" stop-color="#a4542a"/><stop offset="1" stop-color="#4a1220"/></radialGradient></defs>
+   <g class="bg"><rect width="${W}" height="${H}" fill="#8e2c3c"/><rect width="${W}" height="${H}" fill="url(#girihE)" stroke="#f0c0b0" opacity=".14"/></g>`;
+  L.forEach(([w,sp,ah,c],i)=>{const d=archP(CX,H+10,w*sx,sp*sy,ah*sy);
+    h+=`<g class="ly" style="--i:${i};transform-origin:${CX}px ${oy}px"><path d="${d}" fill="${c}" filter="url(#shE)"/><path d="${d}" fill="url(#girihE)" stroke="#e8a0a0" opacity=".08"/><path d="${d}" fill="none" stroke="url(#cgold)" stroke-width="${i?1.1:1.8}"/></g>`;});
+  const d=archP(CX,H+10,138*sx,506*sy,114*sy),my=610*sy;
+  h+=`<g class="ly" style="--i:5;transform-origin:${CX}px ${oy}px"><path d="${d}" fill="url(#glowE)" filter="url(#shE)"/><path d="${d}" fill="none" stroke="url(#cgold)" stroke-width="1.4"/>
+    <g text-anchor="middle"><text x="${CX}" y="${my}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="30" fill="#4a1220">T</text><text x="${CX}" y="${my+30}" font-family="Cormorant Garamond, serif" font-style="italic" font-size="22" fill="#5f1a28">&amp;</text><text x="${CX}" y="${my+66}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="30" fill="#4a1220">M</text></g></g>
+   <g class="hint"><text x="${CX}" y="${H-34}" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="3.4" fill="#f6e6bb">TAP TO OPEN</text>
+    <path d="M${CX-104} ${H-38}H${CX-78}M${CX+78} ${H-38}H${CX+104}" stroke="#c9a24e"/></g>`;
+  e.innerHTML=h;}
 function curGeo(){G.W=gw.clientWidth;G.H=gw.clientHeight;G.CX=G.W/2;G.top=Math.max(98,Math.round(G.H*.12));G.ty=Math.round(G.H*.56);
-  cur.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);drawStatic();drawCurtain(BL,-1,0,false);drawCurtain(BR,1,0,false);drawCurtain(CL,-1,0,true);drawCurtain(CR,1,0,true);}
+  cur.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);drawStatic();drawEntry();document.getElementById("tie").innerHTML="";drawCurtain(CL,-1,0,false);drawCurtain(CR,1,0,false);}
 curGeo();addEventListener("resize",()=>{if(!G.opening)curGeo();});
 function curLoop(now){const t=(now-G.t0)/1000;
   const tp=t-.25;G.pin=tp<0?1:(tp>2?0:Math.exp(-3.6*tp)*Math.cos(5.4*tp));
-  const to=t-.7;G.opening=to>0;drawCurtain(BL,-1,Math.max(0,to),false);drawCurtain(BR,1,Math.max(0,to),false);drawCurtain(CL,-1,Math.max(0,to-.2),true);drawCurtain(CR,1,Math.max(0,to-.2),true);
-  if(t<3.6)requestAnimationFrame(curLoop);}
+  const to=t-1.25;G.opening=to>0;drawCurtain(CL,-1,Math.max(0,to),false);drawCurtain(CR,1,Math.max(0,to),false);
+  if(t>1.4)gate.classList.add("entered");
+  if(t<4.2)requestAnimationFrame(curLoop);}
 function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
   G.t0=performance.now();requestAnimationFrame(curLoop);
-  setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},1700);
-  setTimeout(()=>gate.classList.add("fadeout"),2750);
-  setTimeout(()=>gate.classList.add("gone"),3600);}
+  setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},2300);
+  setTimeout(()=>gate.classList.add("fadeout"),3350);
+  setTimeout(()=>gate.classList.add("gone"),4200);}
 gate.addEventListener("click",openInvite);
 
 /* ---------- reveals ---------- */
