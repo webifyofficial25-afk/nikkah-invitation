@@ -17,9 +17,9 @@
   :root{
     --sage:var(--d1); --sage-d:var(--d2); --sage-dd:var(--d3); --em:var(--d2);
     --cream:#fdf9f0; --cream-2:#f6eedd; --champ:#efe2c6;
-    --ink:#22302a; --ink-soft:#56605a; --gold:#b8913f; --gold-d:#8f6b22; --gold-l:#e3c67f;
+    --ink:#2a1a1c; --ink-soft:#4a3b37; --gold:#b8913f; --gold-d:#7a5716; --gold-l:#e3c67f;
     --goldtext:linear-gradient(100deg,#c9a04a 0%,#e8cd85 30%,#fff1c4 46%,#ffffff 50%,#fff1c4 54%,#e8cd85 70%,#c9a04a 100%);
-    --emtext:linear-gradient(100deg,var(--d3) 0%,var(--d2) 36%,var(--d0) 46%,#c9a24e 50%,var(--d0) 54%,var(--d2) 64%,var(--d3) 100%);
+    --emtext:linear-gradient(100deg,var(--d3) 0%,var(--d2) 38%,var(--d0) 48%,#a8404f 50%,var(--d0) 52%,var(--d2) 62%,var(--d3) 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -36,7 +36,7 @@
   section{position:relative;padding:80px 30px;text-align:center;z-index:2}
   .pattern-bg{position:absolute;inset:0;opacity:.07;pointer-events:none;z-index:-1}
   .sec-title{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:700;font-size:30px;letter-spacing:.06em;line-height:1.2}
-  .sec-kicker{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.38em;color:var(--gold-d);text-transform:uppercase;margin-bottom:10px}
+  .sec-kicker{font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;letter-spacing:.34em;color:var(--gold-d);text-transform:uppercase;margin-bottom:10px}
   .orn{display:block;width:220px;height:28px;margin:14px auto}
   .orn path,.orn circle{stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 2s ease}
   .in .orn path,.orn.in path,.orn.in circle,.in .orn circle{stroke-dashoffset:0}
@@ -123,7 +123,7 @@
   @keyframes twk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
   .hero-inner{position:relative;z-index:4;padding:122px 40px 0}
   .hero-inner .arabic{font-size:28px;color:var(--em);line-height:1.6}
-  .kicker{font-size:11px;margin-top:10px;color:var(--gold-d)}
+  .kicker{font-size:11.5px;font-weight:600;margin-top:10px;color:var(--gold-d)}
   .getting{font-size:23px;font-style:italic;color:var(--ink-soft);margin-top:6px}
   .fullname{font-family:'Cinzel',serif;font-weight:600;font-size:28px;line-height:1.2;letter-spacing:.04em;white-space:nowrap;margin-top:2px}
   .amp{font-family:'Cinzel Decorative',serif;font-size:34px;line-height:1;margin:10px 0 8px;color:var(--gold)}
@@ -167,7 +167,7 @@
   .info .t{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.24em;margin-top:4px;color:var(--gold-d)}
   #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity 1s ease}
   #scratch.done{opacity:0;pointer-events:none}
-  .hint{font-size:16px;font-style:italic;color:var(--ink-soft);margin:-10px 0 22px;transition:opacity .5s}
+  .hint{font-size:17.5px;font-style:italic;font-weight:500;color:var(--ink);margin:-10px 0 22px;transition:opacity .5s}
   .countdown{display:flex;justify-content:center;gap:9px;margin-top:24px}
   .countdown div{width:70px;padding:14px 0 9px;background:linear-gradient(180deg,var(--d1),var(--d3));border:1px solid #d4b468;border-radius:12px;
                  box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 0 0 3px var(--d3),inset 0 0 0 4px rgba(227,198,127,.4)}
@@ -200,7 +200,7 @@
 
   /* ---------- DUA ---------- */
   #dua{background:radial-gradient(ellipse at 50% 0%,#fffaf0,#f3e9d7)}
-  #dua .arabic{font-size:27px;line-height:2;color:var(--gold-d)}
+  #dua .arabic{font-size:27px;line-height:2;color:var(--d2)}
   #dua .tr{font-style:italic;font-size:19px;margin-top:10px}
   #dua .src{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.3em;color:var(--ink-soft);margin-top:12px}
 
