@@ -273,16 +273,25 @@
   #gate.open .gstage{opacity:0}
   #cur{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
   #cur path{stroke-linejoin:round;stroke-linecap:round}
-  #gate .top-text{top:16px;z-index:4;transition:opacity .7s ease 2.7s,transform .9s ease 2.7s}
+  #gate .top-text{top:16px;z-index:4;transition:opacity .7s ease 3.2s,transform .9s ease 3.2s}
   #entry{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:3}
-  #entry .ly{transform-box:view-box;transition:transform 1.15s cubic-bezier(.55,0,.35,1) calc(var(--i)*70ms),opacity .45s ease calc(.5s + var(--i)*70ms)}
-  #entry .bg{transition:opacity .5s ease .25s}
+  #entry .txt{transition:opacity .35s ease}
   #entry .hint{animation:tagPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
-  #gate.open #entry .ly{transform:scale(calc(2.4 + var(--i)*.5));opacity:0}
-  #gate.open #entry .bg,#gate.open #entry .hint{opacity:0;transition:opacity .4s ease}
+  #gate.open #entry .txt,#gate.open #entry .hint{opacity:0;animation:none}
+  #entry .sealL,#entry .sealR,#entry .ribbon{transform-box:fill-box;transform-origin:50% 50%}
+  #gate.open #entry .sealL{transform:translate(-34px,190px) rotate(-42deg);opacity:0;transition:transform .75s cubic-bezier(.5,0,.9,.6),opacity .35s ease .35s}
+  #gate.open #entry .sealR{transform:translate(34px,200px) rotate(38deg);opacity:0;transition:transform .8s cubic-bezier(.5,0,.9,.6),opacity .35s ease .4s}
+  #gate.open #entry .ribbon{transform:translateY(80px);opacity:0;transition:transform .55s ease-in .1s,opacity .3s ease .25s}
+  #entry .rTop,#entry .rBot{transition:transform .8s cubic-bezier(.3,.7,.25,1) .42s}
+  #gate.open #entry .rTop{transform:translateY(var(--d))}
+  #gate.open #entry .rBot{transform:translateY(calc(var(--d) * -1))}
+  #entry .clipR{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.1);transition:transform .8s cubic-bezier(.3,.7,.25,1) .42s}
+  #gate.open #entry .clipR{transform:scaleY(1)}
+  #entry{transition:opacity .45s ease,transform .6s ease}
+  #gate.unrolled #entry{opacity:0;transform:scale(1.06)}
   #gate.entered #entry{display:none}
   #gate.open .top-text{opacity:0;transform:translate(-50%,-30px)}
-  #val{transition:transform 1s cubic-bezier(.6,0,.4,1) 2.7s}
+  #val{transition:transform 1s cubic-bezier(.6,0,.4,1) 3.2s}
   #gate.open #val{transform:translateY(-170px)}
   #tie g{transform-box:fill-box;transform-origin:50% 0}
   #tie .glow{transform-origin:50% 50%;animation:tieGlow 2.6s ease-in-out infinite}
@@ -713,19 +722,47 @@ function archP(cx,base,w,spring,ah,n=7,cusp=.55){const x0=cx-w/2,k=.82,pts=[];
   let d=`M${x0},${base}L${x0},${spring}`;const sc=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])*cusp;return `A${L.toFixed(1)},${L.toFixed(1)} 0 0 1 ${b[0].toFixed(1)},${b[1].toFixed(1)}`};
   for(let i=1;i<pts.length;i++)d+=sc(pts[i-1],pts[i]);const R=pts.slice().reverse().map(p=>[2*cx-p[0],p[1]]);
   for(let i=1;i<R.length;i++)d+=sc(R[i-1],R[i]);return d+`L${cx+w/2},${base}Z`;}
-function drawEntry(){const{W,H,CX}=G,sx=W/390,sy=H/844,e=document.getElementById("entry");
+function drawEntry(){const{W,H,CX}=G,e=document.getElementById("entry"),cy=Math.round(H*.5),D=Math.round(Math.min(186,H*.22));
   e.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  const L=[[370,370,220,'#7a2434'],[318,396,200,'#5f1a28'],[270,422,180,'#4a1220'],[224,450,158,'#3a0c17'],[180,478,136,'#2e0a13']];
-  const oy=(H*.6).toFixed(0);
+  const rx0=CX-133,rw=266;
+  const roller=y=>`<rect x="${rx0}" y="${y-24}" width="${rw}" height="48" rx="9" fill="url(#rollE)"/>
+    <path d="M${rx0+10} ${y-17}V${y+17}M${rx0+24} ${y-20}V${y+20}M${rx0+rw-24} ${y-20}V${y+20}M${rx0+rw-10} ${y-17}V${y+17}" stroke="#9c8050" stroke-opacity=".35"/>
+    <rect x="${rx0-26}" y="${y-25}" width="28" height="50" rx="6" fill="url(#cgold)"/><rect x="${rx0+rw-2}" y="${y-25}" width="28" height="50" rx="6" fill="url(#cgold)"/>
+    <ellipse cx="${rx0-32}" cy="${y}" rx="8" ry="13" fill="url(#cgold)"/><ellipse cx="${rx0+rw+32}" cy="${y}" rx="8" ry="13" fill="url(#cgold)"/>
+    <circle cx="${rx0-42}" cy="${y}" r="5.5" fill="url(#ball)"/><circle cx="${rx0+rw+42}" cy="${y}" r="5.5" fill="url(#ball)"/>`;
+  const seal=`<circle cx="${CX}" cy="${cy}" r="36" fill="url(#waxE)" stroke="#6e4c16" stroke-width="1.5"/><circle cx="${CX}" cy="${cy}" r="29" fill="none" stroke="#fff1c4" stroke-opacity=".55" stroke-dasharray="1.5 2.5"/>
+    <text x="${CX}" y="${cy+8}" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="21" fill="#5e3f0c">T&amp;M</text>`;
+  const sx0=rx0+8,sw=rw-16,sy0=cy-D,sh=2*D,st=sy0+Math.max(40,D*.26);
   let h=`<defs><pattern id="girihE" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke-width=".8"><rect x="12" y="12" width="20" height="20"/><rect x="12" y="12" width="20" height="20" transform="rotate(45 22 22)"/><path d="M0 0L8 8M44 0L36 8M0 44L8 36M44 44L36 36M22 0V7.9M22 44V36.1M0 22H7.9M44 22H36.1"/></g></pattern>
-   <filter id="shE" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>
-   <radialGradient id="glowE" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#fff0c2"/><stop offset=".35" stop-color="#e9b860"/><stop offset=".7" stop-color="#a4542a"/><stop offset="1" stop-color="#4a1220"/></radialGradient></defs>
-   <g class="bg"><rect width="${W}" height="${H}" fill="#8e2c3c"/><rect width="${W}" height="${H}" fill="url(#girihE)" stroke="#f0c0b0" opacity=".14"/></g>`;
-  L.forEach(([w,sp,ah,c],i)=>{const d=archP(CX,H+10,w*sx,sp*sy,ah*sy);
-    h+=`<g class="ly" style="--i:${i};transform-origin:${CX}px ${oy}px"><path d="${d}" fill="${c}" filter="url(#shE)"/><path d="${d}" fill="url(#girihE)" stroke="#e8a0a0" opacity=".08"/><path d="${d}" fill="none" stroke="url(#cgold)" stroke-width="${i?1.1:1.8}"/></g>`;});
-  const d=archP(CX,H+10,138*sx,506*sy,114*sy),my=610*sy;
-  h+=`<g class="ly" style="--i:5;transform-origin:${CX}px ${oy}px"><path d="${d}" fill="url(#glowE)" filter="url(#shE)"/><path d="${d}" fill="none" stroke="url(#cgold)" stroke-width="1.4"/>
-    <g text-anchor="middle"><text x="${CX}" y="${my}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="30" fill="#4a1220">T</text><text x="${CX}" y="${my+30}" font-family="Cormorant Garamond, serif" font-style="italic" font-size="22" fill="#5f1a28">&amp;</text><text x="${CX}" y="${my+66}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="30" fill="#4a1220">M</text></g></g>
+   <radialGradient id="velE" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#7a2434"/><stop offset=".55" stop-color="#4a1220"/><stop offset="1" stop-color="#1f050c"/></radialGradient>
+   <radialGradient id="glowE"><stop offset="0" stop-color="#ffd98a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="rollE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb88e"/><stop offset=".25" stop-color="#fbf4e2"/><stop offset=".5" stop-color="#f1e5c8"/><stop offset=".85" stop-color="#c9ae7a"/><stop offset="1" stop-color="#9c8050"/></linearGradient>
+   <linearGradient id="sheetE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f6eedd"/><stop offset="1" stop-color="#eadbb9"/></linearGradient>
+   <linearGradient id="ribE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a1220"/><stop offset=".5" stop-color="#8e2c3c"/><stop offset="1" stop-color="#4a1220"/></linearGradient>
+   <radialGradient id="waxE" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#e9c779"/><stop offset=".55" stop-color="#b08636"/><stop offset="1" stop-color="#6e4c16"/></radialGradient>
+   <filter id="shE" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#000" flood-opacity=".5"/></filter>
+   <clipPath id="sheetClip"><rect class="clipR" x="${sx0}" y="${sy0}" width="${sw}" height="${sh}"/></clipPath>
+   <clipPath id="halfL"><rect x="${CX-40}" y="${cy-40}" width="40" height="80"/></clipPath><clipPath id="halfR"><rect x="${CX}" y="${cy-40}" width="40" height="80"/></clipPath></defs>
+   <rect width="${W}" height="${H}" fill="url(#velE)"/><rect width="${W}" height="${H}" fill="url(#girihE)" stroke="#c0606f" opacity=".15"/>
+   <circle cx="${CX}" cy="${cy}" r="${Math.min(W*.65,260)}" fill="url(#glowE)"/>`;
+  for(let i=0;i<46;i++){const x=Math.random()*W,y=110+Math.random()*(H-160),r=Math.random()*1.3+.3;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#f6dc9a" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`;}
+  h+=`<g class="txt"><text x="${CX}" y="${cy-D*.85}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="24" fill="#f3e2b4">A special invitation</text>
+     <text x="${CX}" y="${cy-D*.85+30}" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="24" fill="#f3e2b4">awaits you</text>
+     <text x="${CX}" y="${cy+D*1.1}" text-anchor="middle" font-family="Cinzel, serif" font-size="11" letter-spacing="3.5" fill="#e3c67f">02 · 01 · 2027</text></g>
+   <g filter="url(#shE)">
+    <g clip-path="url(#sheetClip)"><rect x="${sx0}" y="${sy0}" width="${sw}" height="${sh}" fill="url(#sheetE)"/>
+     <rect x="${sx0+10}" y="${sy0+26}" width="${sw-20}" height="${sh-52}" fill="none" stroke="url(#cgold)" stroke-width="1.2"/>
+     <g text-anchor="middle"><text x="${CX}" y="${st+18}" font-family="Cinzel, serif" font-size="9.5" letter-spacing="3.2" fill="#7a5716">THE NIKKAH OF</text>
+      <text x="${CX}" y="${cy-26}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="25" fill="#5c1826">Tayyab Naeem</text>
+      <text x="${CX}" y="${cy+12}" font-family="Cormorant Garamond, serif" font-style="italic" font-size="34" fill="#b08d4f">&amp;</text>
+      <text x="${CX}" y="${cy+50}" font-family="Cinzel Decorative, serif" font-weight="700" font-size="25" fill="#5c1826">Maliha Nadeem</text>
+      <text x="${CX}" y="${sy0+sh-46}" font-family="Cinzel, serif" font-size="9.5" letter-spacing="2.6" fill="#7a5716">SATURDAY · 2 JANUARY 2027</text></g></g>
+    <g class="rTop" style="--d:${-D}px">${roller(cy)}</g>
+    <g class="rBot" style="--d:${-D}px">${roller(cy)}</g>
+    <g class="ribbon"><rect x="${CX-25}" y="${cy-26}" width="50" height="52" fill="url(#ribE)"/>
+     <path d="M${CX-17} ${cy+26}L${CX-35} ${cy+104}L${CX-23} ${cy+96}L${CX-15} ${cy+110}Z" fill="#6f1f2d"/><path d="M${CX+17} ${cy+26}L${CX+37} ${cy+100}L${CX+24} ${cy+94}L${CX+17} ${cy+110}Z" fill="#5c1826"/></g>
+    <g class="sealL"><g clip-path="url(#halfL)">${seal}</g></g><g class="sealR"><g clip-path="url(#halfR)">${seal}</g></g>
+   </g>
    <g class="hint"><text x="${CX}" y="${H-34}" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="3.4" fill="#f6e6bb">TAP TO OPEN</text>
     <path d="M${CX-104} ${H-38}H${CX-78}M${CX+78} ${H-38}H${CX+104}" stroke="#c9a24e"/></g>`;
   e.innerHTML=h;}
@@ -734,14 +771,14 @@ function curGeo(){G.W=gw.clientWidth;G.H=gw.clientHeight;G.CX=G.W/2;G.top=Math.m
 curGeo();addEventListener("resize",()=>{if(!G.opening)curGeo();});
 function curLoop(now){const t=(now-G.t0)/1000;
   const tp=t-.25;G.pin=tp<0?1:(tp>2?0:Math.exp(-3.6*tp)*Math.cos(5.4*tp));
-  const to=t-1.25;G.opening=to>0;drawCurtain(CL,-1,Math.max(0,to),false);drawCurtain(CR,1,Math.max(0,to),false);
-  if(t>1.4)gate.classList.add("entered");
-  if(t<4.2)requestAnimationFrame(curLoop);}
+  const to=t-2.05;G.opening=to>0;drawCurtain(CL,-1,Math.max(0,to),false);drawCurtain(CR,1,Math.max(0,to),false);
+  if(t>1.75)gate.classList.add("unrolled");if(t>2.3)gate.classList.add("entered");
+  if(t<5)requestAnimationFrame(curLoop);}
 function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
   G.t0=performance.now();requestAnimationFrame(curLoop);
-  setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},2300);
-  setTimeout(()=>gate.classList.add("fadeout"),3350);
-  setTimeout(()=>gate.classList.add("gone"),4200);}
+  setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},3100);
+  setTimeout(()=>gate.classList.add("fadeout"),4150);
+  setTimeout(()=>gate.classList.add("gone"),5000);}
 gate.addEventListener("click",openInvite);
 
 /* ---------- reveals ---------- */
