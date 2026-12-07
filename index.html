@@ -564,7 +564,7 @@ const Snd=(function(){
   let AC,master,on=true,started=false,ambT,useFile=false;
   const au=document.getElementById("nasheed");
   au.addEventListener("error",()=>{if(useFile){useFile=false;if(on)ambient();}});
-  function fadeAu(to,ms){const from=au.volume,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms);au.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(f);else if(to===0)au.pause();})(t0);}
+  function fadeAu(to,ms){const from=au.volume,t0=performance.now();(function f(n){const k=Math.max(0,Math.min(1,(n-t0)/ms));au.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f);else if(to===0)au.pause();})(t0);}
   function impulse(sec){const r=AC.sampleRate,l=r*sec,b=AC.createBuffer(2,l,r);
     for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.8);}return b;}
   function init(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;
