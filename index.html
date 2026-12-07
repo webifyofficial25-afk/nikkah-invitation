@@ -586,9 +586,9 @@ const Snd=(function(){
       for(let k=0;k<3;k++)if(Math.random()<.8)bell(N(scale[5+Math.floor(Math.random()*6)]),t+1+k*2.2+Math.random(),.035,3.2);
       i++;ambT=setTimeout(step,8000);};step();}
   function start(){if(started)return;started=true;try{init();}catch(e){return;}
-    opening();
-    if(au.readyState>0||au.networkState!==3){useFile=true;au.volume=0;au.play().then(()=>{au.pause();setTimeout(()=>{if(on&&useFile){au.play();fadeAu(.85,3000);}},1800);}).catch(()=>{useFile=false;setTimeout(ambient,1800);});}
-    else setTimeout(ambient,1800);}
+    if(au.networkState!==3){useFile=true;au.volume=0;au.currentTime=0;
+      au.play().then(()=>fadeAu(.9,1800)).catch(()=>{useFile=false;opening();setTimeout(ambient,1800);});}
+    else{opening();setTimeout(ambient,1800);}}
   function toggle(){if(!AC)return;on=!on;
     if(on){AC.resume();master.gain.setTargetAtTime(.9,AC.currentTime,.3);if(useFile){au.play();fadeAu(.85,800);}else ambient();}
     else{clearTimeout(ambT);master.gain.setTargetAtTime(.0001,AC.currentTime,.25);if(useFile)fadeAu(0,500);}}
