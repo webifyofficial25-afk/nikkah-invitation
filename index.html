@@ -393,13 +393,14 @@
   <svg id="cur" preserveAspectRatio="none">
     <defs>
       <linearGradient id="curB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0c17"/><stop offset=".35" stop-color="#5c1826"/><stop offset=".75" stop-color="#4f1421"/><stop offset="1" stop-color="#2e0a13"/></linearGradient>
+      <linearGradient id="sheerB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcc0"/><stop offset=".3" stop-color="#fbf6ea"/><stop offset=".7" stop-color="#f3e9d2"/><stop offset="1" stop-color="#ddc9a0"/></linearGradient>
       <linearGradient id="valB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0a13"/><stop offset="1" stop-color="#5c1826"/></linearGradient>
       <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".3" stop-color="#e8cd85"/><stop offset=".5" stop-color="#fff1c4"/><stop offset=".65" stop-color="#c9a04a"/><stop offset="1" stop-color="#7a5716"/></linearGradient>
       <linearGradient id="cgoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#d9b768"/><stop offset="1" stop-color="#7a5716"/></linearGradient>
       <radialGradient id="ball" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#c9a24e"/><stop offset="1" stop-color="#5e400f"/></radialGradient>
       <radialGradient id="tieGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
     </defs>
-    <g id="cL"></g><g id="cR"></g><g id="val"></g><g id="tie"></g>
+    <g id="bL"></g><g id="bR"></g><g id="cL"></g><g id="cR"></g><g id="val"></g><g id="tie"></g>
   </svg>
   <div class="top-text"><div class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="caps">You are invited to a Nikkah</div></div>
 </div></div>
@@ -646,9 +647,14 @@ function prog(y,t){let u=(t-.55*(y/G.H))/1.75;u=Math.max(0,Math.min(1,u));return
 function mkCurtain(g){g.innerHTML='<path class="b" fill="url(#curB)"/><path class="s1" fill="none" stroke="#12030a" stroke-opacity=".26" stroke-width="13"/><path class="s2" fill="none" stroke="#0c0206" stroke-opacity=".35" stroke-width="4"/><path class="h1" fill="none" stroke="#b5485a" stroke-opacity=".17" stroke-width="10"/><path class="h2" fill="none" stroke="#ec9aa5" stroke-opacity=".16" stroke-width="2.4"/><path class="e" fill="none" stroke="#0a0205" stroke-opacity=".55" stroke-width="7"/><path class="tr" fill="none" stroke="url(#cgold)" stroke-width="3.4"/><path class="tf" fill="none" stroke="#fff1c4" stroke-opacity=".55" stroke-width=".8"/><path class="hem" fill="none" stroke="url(#cgold)" stroke-width="2"/>';
   const q={};g.querySelectorAll("path").forEach(p=>q[p.getAttribute("class")]=p);return q;}
 const CL=mkCurtain(document.getElementById("cL")),CR=mkCurtain(document.getElementById("cR"));
-function drawCurtain(q,side,t){
+const BL=mkCurtain(document.getElementById("bL")),BR=mkCurtain(document.getElementById("bR"));
+[BL,BR].forEach(q=>{const a=(k,o)=>{for(const n in o)q[k].setAttribute(n,o[n]);};
+  a("b",{fill:"url(#sheerB)"});a("s1",{stroke:"#8a6a40","stroke-opacity":".13","stroke-width":"12"});a("s2",{stroke:"#7a5a30","stroke-opacity":".17","stroke-width":"2.6"});
+  a("h1",{stroke:"#fff","stroke-opacity":".5","stroke-width":"9"});a("h2",{stroke:"#fff","stroke-opacity":".8","stroke-width":"1.8"});
+  a("e",{stroke:"#7a5a30","stroke-opacity":".22","stroke-width":"4"});a("tr",{"stroke-width":"1.6"});a("tf",{"stroke-opacity":".3"});});
+function drawCurtain(q,side,t,pin=G.pin){
   const{W,H,CX}=G,ys=[],ox=[],ix=[];
-  for(let i=0;i<=NS;i++){const y=i*H/NS;ys.push(y);const o=outerX(y,G.pin);let p=G.opening?prog(y,t):0;
+  for(let i=0;i<=NS;i++){const y=i*H/NS;ys.push(y);const o=outerX(y,pin);let p=G.opening?prog(y,t):0;
     let n=CX+(30-CX)*p+Math.sin(Math.PI*p)*26*Math.sin(y/H*Math.PI*2.1-t*5+(side>0?.9:0));
     if(n<o+6)n=o+6;ox.push(o);ix.push(n);}
   const X=side<0?(x=>x):(x=>W-x);
@@ -688,12 +694,12 @@ function drawStatic(){
    <g class="bow">${rope(`M${CX} ${ty+5}C${CX-30} ${ty-30} ${CX-50} ${ty+14} ${CX-2} ${ty+7}`,5)}${rope(`M${CX} ${ty+5}C${CX+30} ${ty-30} ${CX+50} ${ty+14} ${CX+2} ${ty+7}`,5)}<circle cx="${CX}" cy="${ty+6}" r="7.5" fill="url(#ball)" stroke="#6e4c16"/></g>`;
 }
 function curGeo(){G.W=gw.clientWidth;G.H=gw.clientHeight;G.CX=G.W/2;G.top=Math.max(98,Math.round(G.H*.12));G.ty=Math.round(G.H*.56);
-  cur.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);drawStatic();drawCurtain(CL,-1,0);drawCurtain(CR,1,0);}
+  cur.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);drawStatic();drawCurtain(BL,-1,0,0);drawCurtain(BR,1,0,0);drawCurtain(CL,-1,0);drawCurtain(CR,1,0);}
 curGeo();addEventListener("resize",()=>{if(!G.opening)curGeo();});
 function curLoop(now){const t=(now-G.t0)/1000;
   const tp=t-.25;G.pin=tp<0?1:(tp>2?0:Math.exp(-3.6*tp)*Math.cos(5.4*tp));
-  const to=t-.7;G.opening=to>0;drawCurtain(CL,-1,Math.max(0,to));drawCurtain(CR,1,Math.max(0,to));
-  if(t<3.2)requestAnimationFrame(curLoop);}
+  const to=t-.7;G.opening=to>0;const tb=Math.max(0,to-.18);drawCurtain(BL,-1,tb,0);drawCurtain(BR,1,tb,0);drawCurtain(CL,-1,Math.max(0,to));drawCurtain(CR,1,Math.max(0,to));
+  if(t<3.6)requestAnimationFrame(curLoop);}
 function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
   G.t0=performance.now();requestAnimationFrame(curLoop);
   setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},1700);
