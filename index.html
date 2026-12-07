@@ -266,6 +266,32 @@
   .jhead{position:relative;height:92px;background:var(--d3);display:flex;align-items:center;justify-content:center;z-index:3;border-top:8px solid #c9a24e}
   .jhead .pat{position:absolute;inset:0;width:100%;height:100%}
   .jhead .arabic{position:relative;font-size:29px;color:#f3dc9c;text-shadow:0 0 14px rgba(255,210,120,.35)}
+
+  /* ---- tied curtains gate ---- */
+  #gate{cursor:pointer}
+  #gate .gstage{position:absolute;inset:0;background:radial-gradient(ellipse 70% 42% at 50% 56%,rgba(255,214,140,.55),rgba(160,60,50,.28) 45%,rgba(22,4,10,0) 78%),#16040a;transition:opacity 1.3s ease 1s}
+  #gate.open .gstage{opacity:0}
+  #cur{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  #cur path{stroke-linejoin:round;stroke-linecap:round}
+  #gate .top-text{top:16px;z-index:4;transition:opacity .7s ease 2.1s,transform .9s ease 2.1s}
+  #gate.open .top-text{opacity:0;transform:translate(-50%,-30px)}
+  #val{transition:transform 1s cubic-bezier(.6,0,.4,1) 2.1s}
+  #gate.open #val{transform:translateY(-170px)}
+  #tie g{transform-box:fill-box;transform-origin:50% 0}
+  #tie .glow{transform-origin:50% 50%;animation:tieGlow 2.6s ease-in-out infinite}
+  @keyframes tieGlow{50%{opacity:.45;transform:scale(.85)}}
+  #tie .tag{animation:tagSwing 3.2s ease-in-out infinite}
+  @keyframes tagSwing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+  #tie .tasL{animation:tagSwing 3.6s ease-in-out infinite .4s}
+  #tie .tasR{animation:tagSwing 3.9s ease-in-out infinite reverse}
+  #gate.open #tie .glow{animation:none;opacity:0;transition:opacity .4s}
+  #gate.open #tie .tag{animation:none;opacity:0;transform:translateY(40px) rotate(14deg);transition:transform .7s cubic-bezier(.5,0,.9,.5),opacity .5s ease .15s}
+  #gate.open #tie .bow{transform-origin:50% 60%;opacity:0;transform:scale(.25) rotate(50deg);transition:transform .5s ease-in,opacity .45s ease-in}
+  #gate.open #tie .ropeL{animation:none;opacity:0;transform:translate(-46px,90px) rotate(-38deg);transition:transform .8s cubic-bezier(.45,0,.9,.6),opacity .35s ease .2s}
+  #gate.open #tie .ropeR{animation:none;opacity:0;transform:translate(46px,90px) rotate(38deg);transition:transform .8s cubic-bezier(.45,0,.9,.6),opacity .35s ease .2s}
+  #gate.open #tie .tasL{animation:none;opacity:0;transform:translate(-24px,220px) rotate(-22deg);transition:transform 1.1s cubic-bezier(.5,0,.95,.55) .15s,opacity .5s ease .75s}
+  #gate.open #tie .tasR{animation:none;opacity:0;transform:translate(22px,240px) rotate(20deg);transition:transform 1.15s cubic-bezier(.5,0,.95,.55) .2s,opacity .5s ease .8s}
+  #gate.fadeout{opacity:0;transition:opacity .8s ease}
 </style>
 </head>
 <body class="locked">
@@ -362,32 +388,20 @@
 <canvas id="dust"></canvas>
 
 <!-- ====== GATE ====== -->
-<div id="gate"><div class="wrap">
-  <div class="light"></div>
-  <div class="door l"><svg class="dz" viewBox="0 0 200 860" preserveAspectRatio="none"></svg><div class="edge"></div></div>
-  <div class="door r"><svg class="dz" viewBox="0 0 200 860" preserveAspectRatio="none" style="transform:scaleX(-1)"></svg><div class="edge"></div></div>
+<div id="gate" role="button" aria-label="Tap to open the invitation"><div class="wrap">
+  <div class="gstage"></div>
+  <svg id="cur" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="curB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0c17"/><stop offset=".35" stop-color="#5c1826"/><stop offset=".75" stop-color="#4f1421"/><stop offset="1" stop-color="#2e0a13"/></linearGradient>
+      <linearGradient id="valB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e0a13"/><stop offset="1" stop-color="#5c1826"/></linearGradient>
+      <linearGradient id="cgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".3" stop-color="#e8cd85"/><stop offset=".5" stop-color="#fff1c4"/><stop offset=".65" stop-color="#c9a04a"/><stop offset="1" stop-color="#7a5716"/></linearGradient>
+      <linearGradient id="cgoldV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".45" stop-color="#d9b768"/><stop offset="1" stop-color="#7a5716"/></linearGradient>
+      <radialGradient id="ball" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#c9a24e"/><stop offset="1" stop-color="#5e400f"/></radialGradient>
+      <radialGradient id="tieGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g id="cL"></g><g id="cR"></g><g id="val"></g><g id="tie"></g>
+  </svg>
   <div class="top-text"><div class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="caps">You are invited to a Nikkah</div></div>
-  <div id="seal" role="button" aria-label="Open invitation">
-    <div class="halo"></div>
-    <svg class="med" viewBox="0 0 250 250">
-      <defs>
-        <path id="circT" d="M125,125 m-103,0 a103,103 0 1,1 206,0 a103,103 0 1,1 -206,0"/>
-        <radialGradient id="medG" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".35" stop-color="#e3c475"/><stop offset=".7" stop-color="#b08636"/><stop offset="1" stop-color="#6e4c16"/></radialGradient>
-        <radialGradient id="medIn" cx="42%" cy="36%" r="68%"><stop offset="0" stop-color="#9a3446"/><stop offset=".55" stop-color="#5c1826"/><stop offset="1" stop-color="#2e0a13"/></radialGradient>
-      </defs>
-      <circle cx="125" cy="125" r="121" fill="rgba(25,4,10,.6)" stroke="url(#gGold)" stroke-width="1.2"/>
-      <circle cx="125" cy="125" r="114" fill="none" stroke="rgba(227,198,127,.35)" stroke-width=".8"/>
-      <g class="spin"><text font-family="Cinzel, serif" font-size="10.5" font-weight="600" fill="#f3dc9c" textLength="640" lengthAdjust="spacing"><textPath href="#circT">THE NIKKAH OF TAYYAB NAEEM &amp; MALIHA NADEEM ✦ 02 · 01 · 2027 ✦</textPath></text></g>
-      <circle cx="125" cy="125" r="90" fill="url(#medG)" stroke="#6e4c16" stroke-width="1.5"/>
-      <circle cx="125" cy="125" r="84" fill="none" stroke="#7a5716" stroke-width="3.2" stroke-dasharray=".1 6.2" stroke-linecap="round"/>
-      <circle cx="125" cy="125" r="76" fill="url(#medIn)" stroke="#f3dc9c" stroke-width="1.6"/>
-      <circle cx="125" cy="125" r="70" fill="none" stroke="rgba(243,220,156,.45)" stroke-width=".8"/>
-      <path d="M129,78 A11,11 0 1 0 136,94 A9,9 0 1 1 129,78Z" fill="url(#gGold)"/>
-      <text x="125" y="140" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="37" fill="url(#gGold)">T&amp;M</text>
-      <text x="125" y="163" text-anchor="middle" font-family="Cinzel, serif" font-size="8.5" letter-spacing="3" fill="#f3dc9c">02 · 01 · 2027</text>
-    </svg>
-    <div class="tap">TAP TO OPEN</div>
-  </div>
 </div></div>
 
 <main class="app">
@@ -622,28 +636,69 @@ const Snd=(function(){
 
 /* ---------- gate ---------- */
 const gate=document.getElementById("gate");
-/* carved palace doors */
-(function(){let h=`<defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="var(--d4)"/><stop offset=".35" stop-color="var(--d2)"/><stop offset=".7" stop-color="var(--d3)"/><stop offset="1" stop-color="var(--d4)"/></linearGradient>
-    <radialGradient id="stud" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#c9a24e"/><stop offset="1" stop-color="#5e400f"/></radialGradient></defs>
-  <rect width="200" height="860" fill="url(#wood)"/>
-  <rect x="8" y="8" width="184" height="844" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
-  <rect x="14" y="14" width="172" height="832" fill="none" stroke="rgba(227,198,127,.38)" stroke-width=".8"/>
-  <path d="M14,150 H186 M14,156 H186" stroke="url(#gGold)" stroke-width="1"/>
-  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="var(--d4)"/>
-  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="url(#star)" opacity=".55"/>
-  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="none" stroke="url(#gGold)" stroke-width="2.2"/>
-  <path d="M38,462 V254 Q38,234 56,228 Q58,208 78,205 Q88,186 100,186 Q112,186 122,205 Q142,208 144,228 Q162,234 162,254 V462Z" fill="none" stroke="rgba(227,198,127,.5)" stroke-width=".8"/>
-  <rect x="30" y="520" width="140" height="290" fill="none" stroke="url(#gGold)" stroke-width="1.8"/>
-  <rect x="38" y="528" width="124" height="274" fill="none" stroke="rgba(227,198,127,.45)" stroke-width=".8"/>
-  <g transform="translate(100 665)" fill="none" stroke="url(#gGold)" stroke-width="1.6"><rect x="-26" y="-26" width="52" height="52"/><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/><circle r="15"/><circle r="5" fill="url(#gGold)"/></g>`;
-  for(let x=30;x<=170;x+=14){h+=`<circle cx="${x}" cy="495" r="3.3" fill="url(#stud)"/><circle cx="${x}" cy="832" r="3.3" fill="url(#stud)"/>`;}
-  for(let y=176;y<=820;y+=26){h+=`<circle cx="21" cy="${y}" r="3" fill="url(#stud)"/><circle cx="179" cy="${y}" r="3" fill="url(#stud)"/>`;}
-  h+=`<circle cx="174" cy="492" r="8" fill="url(#stud)"/><circle cx="174" cy="516" r="18" fill="none" stroke="#5e400f" stroke-width="6"/><circle cx="174" cy="516" r="18" fill="none" stroke="url(#gGold)" stroke-width="4"/>`;
-  document.querySelectorAll(".door .dz").forEach(d=>d.innerHTML=h);})();
+/* tied curtains: rope unties, curtains flow open */
+const gw=gate.querySelector(".wrap"),cur=document.getElementById("cur");
+const G={pin:1,opening:false,t0:0};
+const NS=64,NF=9;
+const P=(x,y)=>x.toFixed(1)+","+y.toFixed(1);
+function outerX(y,pin){const{CX,ty,H,top}=G;const s=y<ty?(ty-top)*.6:(H-ty)*.62;const d=Math.abs((y-ty)/s);return pin*(CX-44)*Math.exp(-1.7*Math.pow(d,1.6));}
+function prog(y,t){let u=(t-.55*(y/G.H))/1.75;u=Math.max(0,Math.min(1,u));return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;}
+function mkCurtain(g){g.innerHTML='<path class="b" fill="url(#curB)"/><path class="s1" fill="none" stroke="#12030a" stroke-opacity=".26" stroke-width="13"/><path class="s2" fill="none" stroke="#0c0206" stroke-opacity=".35" stroke-width="4"/><path class="h1" fill="none" stroke="#b5485a" stroke-opacity=".17" stroke-width="10"/><path class="h2" fill="none" stroke="#ec9aa5" stroke-opacity=".16" stroke-width="2.4"/><path class="e" fill="none" stroke="#0a0205" stroke-opacity=".55" stroke-width="7"/><path class="tr" fill="none" stroke="url(#cgold)" stroke-width="3.4"/><path class="tf" fill="none" stroke="#fff1c4" stroke-opacity=".55" stroke-width=".8"/><path class="hem" fill="none" stroke="url(#cgold)" stroke-width="2"/>';
+  const q={};g.querySelectorAll("path").forEach(p=>q[p.getAttribute("class")]=p);return q;}
+const CL=mkCurtain(document.getElementById("cL")),CR=mkCurtain(document.getElementById("cR"));
+function drawCurtain(q,side,t){
+  const{W,H,CX}=G,ys=[],ox=[],ix=[];
+  for(let i=0;i<=NS;i++){const y=i*H/NS;ys.push(y);const o=outerX(y,G.pin);let p=G.opening?prog(y,t):0;
+    let n=CX+(30-CX)*p+Math.sin(Math.PI*p)*26*Math.sin(y/H*Math.PI*2.1-t*5+(side>0?.9:0));
+    if(n<o+6)n=o+6;ox.push(o);ix.push(n);}
+  const X=side<0?(x=>x):(x=>W-x);
+  const line=f=>"M"+ys.map((y,i)=>P(X(ox[i]+(ix[i]-ox[i])*f),y)).join("L");
+  let b="M"+ys.map((y,i)=>P(X(ox[i]),y)).join("L");for(let i=NS;i>=0;i--)b+="L"+P(X(ix[i]),ys[i]);q.b.setAttribute("d",b+"Z");
+  let sh="",hl="";for(let k=1;k<NF;k++)sh+=line(k/NF);for(let k=0;k<NF;k++)hl+=line((k+.5)/NF);
+  q.s1.setAttribute("d",sh);q.s2.setAttribute("d",sh);q.h1.setAttribute("d",hl);q.h2.setAttribute("d",hl);
+  const tr=line(1);q.e.setAttribute("d",tr);q.tr.setAttribute("d",tr);q.tf.setAttribute("d",tr);
+  const hy=H-16,hi=Math.round(NS*hy/H);q.hem.setAttribute("d","M"+P(X(ox[hi]),hy)+"L"+P(X(ix[hi]),hy));
+}
+function drawStatic(){
+  const{W,CX,ty,top}=G;
+  /* valance with swags */
+  let v=`<rect x="0" y="-180" width="${W}" height="${top+180}" fill="url(#valB)"/><path d="M0 ${top-3}H${W}" stroke="url(#cgold)" stroke-width="1.6"/>`;
+  const n=3,sw=W/n;
+  for(let i=0;i<n;i++){const x0=i*sw,x1=x0+sw,xm=x0+sw/2;
+    v+=`<path d="M${x0} ${top-2}Q${xm} ${top+44} ${x1} ${top-2}Q${xm} ${top+12} ${x0} ${top-2}Z" fill="#4a1220"/>
+    <path d="M${x0+10} ${top+3}Q${xm} ${top+30} ${x1-10} ${top+3}M${x0+22} ${top+6}Q${xm} ${top+22} ${x1-22} ${top+6}" fill="none" stroke="#a8404f" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M${x0} ${top-2}Q${xm} ${top+44} ${x1} ${top-2}" fill="none" stroke="url(#cgold)" stroke-width="2.6"/>`;}
+  for(let i=0;i<=n;i++){const x=i*sw;v+=`<path d="M${x} ${top-2}V${top+14}" stroke="url(#cgold)" stroke-width="1.4"/><circle cx="${x}" cy="${top+16}" r="4.2" fill="url(#ball)"/><path d="M${x-5} ${top+19}L${x-7} ${top+38}H${x+7}L${x+5} ${top+19}Z" fill="url(#cgoldV)"/>`;}
+  document.getElementById("val").innerHTML=v;
+  /* rope, bow, tassels, tag */
+  const rope=(d,w)=>`<path d="${d}" fill="none" stroke="#6e4c16" stroke-width="${w+1.6}"/><path d="${d}" fill="none" stroke="url(#cgold)" stroke-width="${w}"/><path d="${d}" fill="none" stroke="#7a5716" stroke-opacity=".75" stroke-width="${w}" stroke-dasharray="1.6 3.2"/>`;
+  const fringe=(x,y)=>{let f=`<circle cx="${x}" cy="${y}" r="6.5" fill="url(#ball)"/><path d="M${x-7} ${y+5}Q${x} ${y-3} ${x+7} ${y+5}L${x+9} ${y+15}H${x-9}Z" fill="url(#cgoldV)"/><path d="M${x-9} ${y+15}H${x+9}" stroke="#6e4c16" stroke-width="2"/>`;
+    for(let k=0;k<11;k++){const xx=x-9+k*1.8;f+=`<path d="M${xx} ${y+16}Q${xx+(k-5)*.4} ${y+34} ${xx+(k-5)*.9} ${y+52}" fill="none" stroke="${k%2?'#e8cd85':'#b08d4f'}" stroke-width="1.3"/>`;}return f;};
+  const tagW=128,tagY=ty+40;
+  document.getElementById("tie").innerHTML=`
+   <circle class="glow" cx="${CX}" cy="${ty}" r="96" fill="url(#tieGlow)"/>
+   <g class="ropeL">${rope(`M${CX-50} ${ty-6}Q${CX-26} ${ty+9} ${CX} ${ty+6}`,6)}</g>
+   <g class="ropeR">${rope(`M${CX} ${ty+6}Q${CX+26} ${ty+9} ${CX+50} ${ty-6}`,6)}</g>
+   <g class="tasL">${rope(`M${CX-3} ${ty+8}C${CX-14} ${ty+34} ${CX-40} ${ty+56} ${CX-60} ${ty+78}`,3.2)}${fringe(CX-60,ty+80)}</g>
+   <g class="tasR">${rope(`M${CX+3} ${ty+8}C${CX+16} ${ty+40} ${CX+44} ${ty+70} ${CX+62} ${ty+96}`,3.2)}${fringe(CX+62,ty+98)}</g>
+   <g class="tag"><path d="M${CX} ${ty+8}V${tagY}" stroke="url(#cgoldV)" stroke-width="1.4"/>
+     <rect x="${CX-tagW/2}" y="${tagY}" width="${tagW}" height="40" rx="20" fill="#2e0a13" stroke="url(#cgold)" stroke-width="1.6"/>
+     <rect x="${CX-tagW/2+4}" y="${tagY+4}" width="${tagW-8}" height="32" rx="16" fill="none" stroke="#e8cd85" stroke-opacity=".45" stroke-width=".7"/>
+     <text x="${CX}" y="${tagY+24.5}" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="2.6" fill="#f3dc9c">TAP TO OPEN</text></g>
+   <g class="bow">${rope(`M${CX} ${ty+5}C${CX-30} ${ty-30} ${CX-50} ${ty+14} ${CX-2} ${ty+7}`,5)}${rope(`M${CX} ${ty+5}C${CX+30} ${ty-30} ${CX+50} ${ty+14} ${CX+2} ${ty+7}`,5)}<circle cx="${CX}" cy="${ty+6}" r="7.5" fill="url(#ball)" stroke="#6e4c16"/></g>`;
+}
+function curGeo(){G.W=gw.clientWidth;G.H=gw.clientHeight;G.CX=G.W/2;G.top=Math.max(98,Math.round(G.H*.12));G.ty=Math.round(G.H*.56);
+  cur.setAttribute("viewBox",`0 0 ${G.W} ${G.H}`);drawStatic();drawCurtain(CL,-1,0);drawCurtain(CR,1,0);}
+curGeo();addEventListener("resize",()=>{if(!G.opening)curGeo();});
+function curLoop(now){const t=(now-G.t0)/1000;
+  const tp=t-.25;G.pin=tp<0?1:(tp>2?0:Math.exp(-3.6*tp)*Math.cos(5.4*tp));
+  const to=t-.7;G.opening=to>0;drawCurtain(CL,-1,Math.max(0,to));drawCurtain(CR,1,Math.max(0,to));
+  if(t<3.2)requestAnimationFrame(curLoop);}
 function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
+  G.t0=performance.now();requestAnimationFrame(curLoop);
   setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},1700);
-  setTimeout(()=>gate.classList.add("fadeout"),1900);
-  setTimeout(()=>gate.classList.add("gone"),2700);}
+  setTimeout(()=>gate.classList.add("fadeout"),2750);
+  setTimeout(()=>gate.classList.add("gone"),3600);}
 gate.addEventListener("click",openInvite);
 
 /* ---------- reveals ---------- */
