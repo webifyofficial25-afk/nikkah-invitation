@@ -108,14 +108,21 @@
   .valance svg{position:absolute;inset:0;width:100%;height:100%}
   .side-drape{position:absolute;top:30px;width:58px;height:calc(100vh - 30px);height:calc(100svh - 30px);min-height:620px;z-index:3}
   .side-drape.l{left:0}.side-drape.r{right:0;transform:scaleX(-1)}
-  .lantern{position:absolute;top:96px;width:44px;z-index:5;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
-  .lantern.l{left:58px}.lantern.r{right:58px;animation-delay:-2.2s}
-  .lantern.s{width:34px}
+  .lantern{position:absolute;top:70px;width:50px;z-index:5;transform-origin:50% 0;animation:swing 5s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,180,70,.55)) drop-shadow(0 6px 8px rgba(60,30,0,.25))}
+  .lantern.l{left:54px}.lantern.r{right:54px;animation-delay:-2.4s}
+  .lantern.s{width:36px}
   @keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
-  .lantern .glow{animation:flicker 1.8s ease-in-out infinite}
+  .flame{transform-box:fill-box;transform-origin:50% 90%;animation:flame 1.6s ease-in-out infinite}
+  @keyframes flame{0%,100%{transform:scale(1,1);opacity:.95}30%{transform:scale(.92,1.08);opacity:1}55%{transform:scale(1.05,.94);opacity:.85}80%{transform:scale(.97,1.04)}}
+  .chand{position:absolute;top:6px;left:50%;width:230px;height:230px;margin-left:-115px;z-index:5;transform-origin:50% 0;animation:chsway 7s ease-in-out infinite;
+         filter:drop-shadow(0 8px 10px rgba(60,30,0,.22))}
+  @keyframes chsway{0%,100%{transform:rotate(.8deg)}50%{transform:rotate(-.8deg)}}
+  .chand .cglow{animation:flicker 2.2s ease-in-out infinite}
+  .chand .cx{animation:twinkle 3s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.85}50%{opacity:1;filter:brightness(1.35)}}
   @keyframes flicker{0%,100%{opacity:.85}45%{opacity:1}60%{opacity:.7}}
   .moon{position:absolute;top:128px;left:50%;margin-left:-14px;width:28px;height:28px;z-index:4}
-  .hero-inner{position:relative;z-index:4;padding:118px 40px 0}
+  .hero-inner{position:relative;z-index:4;padding:192px 40px 0}
   .hero-inner .arabic{font-size:28px;color:var(--em);line-height:1.6}
   .kicker{font-size:11px;margin-top:10px;color:var(--gold-d)}
   .getting{font-size:23px;font-style:italic;color:var(--ink-soft);margin-top:6px}
@@ -132,8 +139,8 @@
   .stage .floor{position:absolute;left:18%;right:18%;bottom:20px;height:18px;border-radius:50%;background:rgba(120,95,60,.16);filter:blur(4px)}
   .stage svg.bq{position:absolute;bottom:0;z-index:3;width:150px;height:150px}
   .stage svg.bq.l{left:-8px}.stage svg.bq.r{right:-8px;transform:scaleX(-1)}
-  .stage .lantern{top:40px}
-  .stage .lantern.l{left:6px}.stage .lantern.r{right:6px}
+  .stage .lantern{top:118px}
+  .stage .lantern.l{left:10px}.stage .lantern.r{right:10px}
 
   /* ---------- VERSE ---------- */
   #verse{background:var(--sage-dd);color:#efe6d0;padding:86px 34px}
@@ -209,6 +216,15 @@
   .fab{position:fixed;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--d3);border:1px solid #d4b468;
        display:none;align-items:center;justify-content:center;color:#f0d68f;box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer}
   .fab svg{width:20px;height:20px}
+  #snd{position:fixed;top:16px;z-index:45;width:42px;height:42px;border-radius:50%;background:var(--d3);border:1px solid #d4b468;display:none;align-items:center;justify-content:center;
+       color:#f0d68f;box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}
+  #snd svg{width:19px;height:19px}
+  #snd .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+  #snd .bars i{width:2.5px;background:#f0d68f;border-radius:1px;animation:eq 1.1s ease-in-out infinite}
+  #snd .bars i:nth-child(2){animation-delay:-.4s}#snd .bars i:nth-child(3){animation-delay:-.8s}#snd .bars i:nth-child(4){animation-delay:-.2s}
+  @keyframes eq{0%,100%{height:3px}50%{height:14px}}
+  #snd.off .bars i{animation:none;height:3px}
+  #snd.off:after{content:"";position:absolute;width:24px;height:1.5px;background:#f0d68f;transform:rotate(-45deg)}
   .petal{position:fixed;top:-24px;z-index:36;pointer-events:none;animation:fall linear forwards;will-change:transform}
   .petal i{display:block;width:100%;height:100%;border-radius:80% 8% 80% 8%;
     background:radial-gradient(ellipse at 30% 25%,#fff 0%,#fbf4e4 45%,#ecdcb8 100%);
@@ -246,20 +262,43 @@
         <ellipse cy="-6" rx="4.6" ry="6" transform="rotate(216)"/><ellipse cy="-6" rx="4.6" ry="6" transform="rotate(288)"/>
       </g><circle r="2.6" fill="#e3c77d"/>
     </symbol>
-    <!-- lantern (fanoos) -->
-    <symbol id="lantern" viewBox="0 0 44 150">
-      <line x1="22" y1="0" x2="22" y2="44" stroke="url(#gGold)" stroke-width="1.4"/>
-      <circle class="glow" cx="22" cy="92" r="30" fill="url(#lglow)"/>
-      <circle cx="22" cy="46" r="3" fill="none" stroke="url(#gGold)" stroke-width="1.4"/>
-      <path d="M14,56 Q22,46 30,56 Z" fill="url(#gGold)"/>
-      <path d="M10,60 H34 L30,56 H14Z" fill="url(#gGold)"/>
-      <path d="M11,61 L8,76 L12,112 H32 L36,76 L33,61Z" fill="url(#pane)" stroke="url(#gGold)" stroke-width="1.6"/>
-      <path d="M22,61 V112 M15,61 L13,112 M29,61 L31,112" stroke="#b08d4f" stroke-width="1" opacity=".8"/>
-      <path d="M9,76 H35 M10,96 H34" stroke="#b08d4f" stroke-width="1"/>
-      <path d="M12,112 H32 L28,120 H16Z" fill="url(#gGold)"/>
-      <path d="M18,120 Q22,132 26,120" fill="url(#gGold)"/>
-      <line x1="22" y1="128" x2="22" y2="140" stroke="url(#gGold)" stroke-width="1.2"/><circle cx="22" cy="142" r="2.5" fill="url(#gGold)"/>
+    <!-- lantern (brass fanoos, pierced, lit from inside) -->
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#4a300c"/><stop offset=".22" stop-color="#9c6f2c"/><stop offset=".45" stop-color="#f4d98f"/><stop offset=".6" stop-color="#c3923f"/><stop offset=".85" stop-color="#7a5418"/><stop offset="1" stop-color="#3e280a"/></linearGradient>
+    <linearGradient id="brassD" x1="0" x2="1"><stop offset="0" stop-color="#2e1e07"/><stop offset=".5" stop-color="#7a5418"/><stop offset="1" stop-color="#3a260a"/></linearGradient>
+    <radialGradient id="lampIn" cx="50%" cy="58%" r="60%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd877"/><stop offset=".75" stop-color="#f09a2a"/><stop offset="1" stop-color="#a5520c"/></radialGradient>
+    <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff1b0"/><stop offset=".8" stop-color="#ffb43c"/><stop offset="1" stop-color="#ff8a1e" stop-opacity=".2"/></radialGradient>
+    <pattern id="holes" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M2.5,1 L3.6,3.2 L2.5,5.6 L1.4,3.2Z" fill="#000"/></pattern>
+    <mask id="pierce" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="200">
+      <rect width="60" height="200" fill="#fff"/><rect x="10" y="90" width="40" height="48" fill="url(#holes)"/>
+      <path d="M24.5,134 V106 Q30,96 35.5,106 V134Z" fill="#000"/>
+    </mask>
+    <symbol id="lantern" viewBox="0 0 60 200" overflow="visible">
+      <g fill="none" stroke="url(#brass)" stroke-width="1.3">
+        <ellipse cx="30" cy="4" rx="2" ry="3.4"/><line x1="30" y1="8" x2="30" y2="14"/><ellipse cx="30" cy="18" rx="2" ry="3.4"/><line x1="30" y1="22" x2="30" y2="28"/>
+        <ellipse cx="30" cy="32" rx="2" ry="3.4"/><line x1="30" y1="36" x2="30" y2="42"/><circle cx="30" cy="47" r="3.6"/>
+      </g>
+      <path d="M30,50 L27.5,58 H32.5Z" fill="url(#brass)"/><circle cx="30" cy="60" r="2.6" fill="url(#brass)"/>
+      <path d="M13,84 C14,70 22,63 30,62 C38,63 46,70 47,84Z" fill="url(#brass)"/>
+      <path d="M17,84 C18,74 24,68 30,67 C36,68 42,74 43,84" fill="none" stroke="#3e280a" stroke-width=".7" opacity=".6"/>
+      <g fill="#2a1a05" opacity=".55"><circle cx="22" cy="78" r="1"/><circle cx="30" cy="72" r="1"/><circle cx="38" cy="78" r="1"/><circle cx="26" cy="80" r=".8"/><circle cx="34" cy="80" r=".8"/></g>
+      <rect x="11" y="84" width="38" height="5" rx="1.5" fill="url(#brass)"/>
+      <path d="M13,89 H47 L50,108 L47,138 H13 L10,108Z" fill="url(#lampIn)"/>
+      <g class="flame"><ellipse cx="30" cy="121" rx="9" ry="11" fill="#fff2c0" opacity=".55"/><path d="M30,107 C34,113 35.5,120 30,128 C24.5,120 26,113 30,107Z" fill="url(#flameG)"/></g>
+      <g mask="url(#pierce)">
+        <path d="M13,89 H21 L20,108 L21,138 H13 L10,108Z" fill="url(#brassD)"/>
+        <path d="M39,89 H47 L50,108 L47,138 H39 L40,108Z" fill="url(#brassD)"/>
+        <path d="M21,89 H39 L40,108 L39,138 H21 L20,108Z" fill="url(#brass)"/>
+      </g>
+      <path d="M24.5,134 V106 Q30,96 35.5,106 V134Z" fill="none" stroke="#f4d98f" stroke-width=".8"/>
+      <path d="M21,89 L20,108 L21,138 M39,89 L40,108 L39,138" fill="none" stroke="#f7e2a2" stroke-width=".9"/>
+      <rect x="11" y="138" width="38" height="5" rx="1.5" fill="url(#brass)"/>
+      <path d="M14,143 H46 L37,156 H23Z" fill="url(#brass)"/>
+      <circle cx="30" cy="160" r="3.4" fill="url(#brass)"/><path d="M30,163 C33,168 32,174 30,178 C28,174 27,168 30,163Z" fill="url(#brass)"/>
+      <path d="M30,178 V186" stroke="#c3923f" stroke-width="1"/><path d="M27,186 H33 L31.5,196 H28.5Z" fill="#b08236"/>
     </symbol>
+    <!-- crystal + candle -->
+    <linearGradient id="crys" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e9f0ff"/><stop offset=".55" stop-color="#c7cfdd"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="candleG" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc1"/><stop offset=".5" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c8a6"/></linearGradient>
     <linearGradient id="silk" x1="0" x2="1">
       <stop offset="0" style="stop-color:var(--d4)"/><stop offset=".12" style="stop-color:var(--d1)"/><stop offset=".25" style="stop-color:var(--d3)"/>
       <stop offset=".38" style="stop-color:var(--d1)"/><stop offset=".52" style="stop-color:var(--d3)"/><stop offset=".66" style="stop-color:var(--d1)"/>
@@ -338,9 +377,7 @@
         <g fill="url(#gGold)"><circle cx="110" cy="16" r="6"/><circle cx="220" cy="16" r="6"/><circle cx="330" cy="16" r="6"/></g>
       </svg>
     </div>
-    <svg class="lantern l" viewBox="0 0 44 150"><use href="#lantern"/></svg>
-    <svg class="lantern r" viewBox="0 0 44 150"><use href="#lantern"/></svg>
-    <svg class="moon rv zoom" viewBox="0 0 28 28"><path d="M18,2 A12,12 0 1 0 26,20 A10,10 0 1 1 18,2Z" fill="url(#gGold)"/><path d="M24,6 l1,2.4 2.4,.2 -1.9,1.5 .7,2.4 -2.2,-1.4 -2.2,1.4 .7,-2.4 -1.9,-1.5 2.4,-.2z" fill="#d9bd7c"/></svg>
+    <svg class="chand" id="chand" viewBox="0 0 200 200" overflow="visible"></svg>
     <svg class="side-drape l" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
     <svg class="side-drape r" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
 
@@ -368,8 +405,8 @@
         <rect x="26" y="174" width="238" height="244" fill="url(#starInk)" opacity=".05"/>
         <path d="M145,10 V0" stroke="url(#gGold)" stroke-width="2"/><circle cx="145" cy="-2" r="0"/>
       </svg>
-      <svg class="lantern s l" viewBox="0 0 44 150"><use href="#lantern"/></svg>
-      <svg class="lantern s r" viewBox="0 0 44 150"><use href="#lantern"/></svg>
+      <svg class="lantern s l" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
+      <svg class="lantern s r" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
       <div class="floor"></div>
       <img id="coupleImg" src="assets/couple.png" alt="Tayyab Naeem and Maliha Nadeem">
       <svg class="bq l" viewBox="0 0 150 150" id="bqL"></svg>
@@ -487,6 +524,8 @@
   </section>
 </main>
 
+<audio id="nasheed" src="assets/nasheed.mp3" preload="auto" loop playsinline></audio>
+<div id="snd" role="button" aria-label="Sound on or off"><div class="bars"><i></i><i></i><i></i><i></i></div></div>
 <div class="fab" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></div>
 
 <script>
@@ -504,6 +543,47 @@ function bouquet(svg,cx,cy,n,spread,seed){
 bouquet(document.getElementById("bqL"),70,100,10,38,3);
 bouquet(document.getElementById("bqR"),70,100,10,38,4);
 
+/* ---------- chandelier ---------- */
+(function(){const svg=document.getElementById("chand"),NS="http://www.w3.org/2000/svg";let h="";
+  const P=(d,f,extra="")=>h+=`<path d="${d}" fill="${f}" ${extra}/>`;
+  const crystal=(x,y,s,dl)=>h+=`<path class="cx" style="animation-delay:${dl}s" d="M${x},${y-s} L${x+s*.6},${y} L${x},${y+s*1.4} L${x-s*.6},${y}Z" fill="url(#crys)" stroke="rgba(120,130,160,.75)" stroke-width=".45"/>`;
+  const bead=(x,y,r)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#crys)" stroke="rgba(120,130,160,.7)" stroke-width=".35"/>`;
+  const swag=(x1,y1,cx,cy,x2,y2,n)=>{for(let i=1;i<n;i++){const t=i/n,x=(1-t)**2*x1+2*(1-t)*t*cx+t*t*x2,y=(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2;bead(x,y,1.5);}};
+  const drop=(x,y,n,dl)=>{for(let i=0;i<n;i++)bead(x,y+i*4,1.2);crystal(x,y+n*4+3,4,dl);};
+  const candle=(x,y,sc)=>{h+=`<circle class="cglow" cx="${x}" cy="${y-22*sc}" r="${16*sc}" fill="url(#lglow)"/>`;
+    h+=`<ellipse cx="${x}" cy="${y}" rx="${9*sc}" ry="${2.6*sc}" fill="url(#brass)"/>`;
+    P(`M${x-6*sc},${y} Q${x},${y+8*sc} ${x+6*sc},${y}Z`,"url(#brass)");
+    h+=`<rect x="${x-3*sc}" y="${y-17*sc}" width="${6*sc}" height="${17*sc}" rx="${1*sc}" fill="url(#candleG)"/>`;
+    h+=`<g class="flame"><path d="M${x},${y-28*sc} C${x+3*sc},${y-24*sc} ${x+3.2*sc},${y-20*sc} ${x},${y-17.5*sc} C${x-3.2*sc},${y-20*sc} ${x-3*sc},${y-24*sc} ${x},${y-28*sc}Z" fill="url(#flameG)"/></g>`;};
+  const arm=(x,y,back)=>{const sx=x<100?-1:1,o=back?.75:1;
+    h+=`<path d="M${100+sx*6},${112} C${100+sx*22},${134} ${x-sx*4},${132} ${x},${y+10} " fill="none" stroke="url(#brass)" stroke-width="${3*o}" stroke-linecap="round" opacity="${back?.85:1}"/>`;
+    h+=`<path d="M${x},${y+10} V${y+2}" stroke="url(#brass)" stroke-width="${2.4*o}"/>`;};
+  // chain + canopy
+  for(let y=2;y<44;y+=9)h+=`<ellipse cx="100" cy="${y}" rx="${(y/9)%2<1?2.2:.9}" ry="3.6" fill="none" stroke="url(#brass)" stroke-width="1.3"/>`;
+  h+=`<circle cx="100" cy="48" r="3.4" fill="none" stroke="url(#brass)" stroke-width="1.4"/>`;
+  // back arms + candles
+  [[66,82],[134,82]].forEach(([x,y])=>{arm(x,y,1);candle(x,y,.78);});
+  swag(66,90,100,118,134,90,9);
+  // stem
+  h+=`<rect x="97" y="52" width="6" height="46" rx="2" fill="url(#brass)"/>`;
+  [[62,5,2.6],[74,7,3.4],[88,6,3]].forEach(([y,rx,ry])=>h+=`<ellipse cx="100" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#brass)"/>`);
+  // bowl
+  P("M76,100 Q100,92 124,100 Q121,120 100,128 Q79,120 76,100Z","url(#brass)");
+  P("M80,101 Q100,95 120,101","none",'stroke="#f7e2a2" stroke-width=".8"');
+  h+=`<ellipse cx="100" cy="100" rx="24" ry="4" fill="url(#brass)"/>`;
+  // front arms + candles
+  [[34,90],[166,90]].forEach(([x,y])=>{arm(x,y,0);candle(x,y,1);});
+  arm(100,108,0);
+  // swags + drops
+  swag(34,100,66,138,100,128,10);swag(166,100,134,138,100,128,10);
+  swag(34,100,60,124,76,106,6);swag(166,100,140,124,124,106,6);
+  drop(34,102,3,0);drop(166,102,3,1.2);drop(66,92,2,.6);drop(134,92,2,1.8);
+  // bottom finial + big crystal
+  P("M100,128 L95,138 Q100,152 105,138Z","url(#brass)");
+  for(let i=0;i<4;i++)bead(100,154+i*4.4,1.5);crystal(100,178,7,.9);
+  crystal(84,140,3.4,2.1);crystal(116,140,3.4,.3);
+  svg.innerHTML=h;})();
+
 /* ---------- gold dust ---------- */
 const dust=document.getElementById("dust"),dc=dust.getContext("2d");let parts=[];
 function sizeDust(){const dpr=Math.min(devicePixelRatio||1,2);dust.width=dust.clientWidth*dpr;dust.height=dust.clientHeight*dpr;dc.setTransform(dpr,0,0,dpr,0,0);}
@@ -516,9 +596,48 @@ for(let i=0;i<55;i++)parts.push({x:Math.random(),y:Math.random(),r:.6+Math.rando
     dc.fillStyle=g;dc.beginPath();dc.arc(x,y,p.r*4,0,7);dc.fill();}
   requestAnimationFrame(loop);})(0);
 
+/* ---------- sound (made in the browser, no files) ---------- */
+const Snd=(function(){
+  let AC,master,on=true,started=false,ambT,useFile=false;
+  const btn=document.getElementById("snd"),au=document.getElementById("nasheed");
+  au.addEventListener("error",()=>{if(useFile){useFile=false;if(on)ambient();}});
+  function fadeAu(to,ms){const from=au.volume,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/ms);au.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(f);else if(to===0)au.pause();})(t0);}
+  function impulse(sec){const r=AC.sampleRate,l=r*sec,b=AC.createBuffer(2,l,r);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.8);}return b;}
+  function init(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;
+    const comp=AC.createDynamicsCompressor();const conv=AC.createConvolver();conv.buffer=impulse(3.4);const wet=AC.createGain();wet.gain.value=.5;
+    master.connect(comp);master.connect(conv);conv.connect(wet);wet.connect(comp);comp.connect(AC.destination);}
+  function bell(f,t,v,dur){[[1,1],[2.0,.32],[3.01,.14],[4.18,.07]].forEach(([m,a])=>{const o=AC.createOscillator(),g=AC.createGain();
+      o.type="sine";o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.006);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur/Math.sqrt(m));o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);});}
+  function pad(fs,t,len){const lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=900;lp.connect(master);
+    fs.forEach(f=>[-4,4].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;o.detune.value=dt;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+len*.4);g.gain.linearRampToValueAtTime(0,t+len+1.5);
+      o.connect(g);g.connect(lp);o.start(t);o.stop(t+len+1.6);}));}
+  const N=n=>440*Math.pow(2,(n-69)/12);
+  const scale=[62,64,66,69,71,74,76,78,81,83,86];           // D major pentatonic
+  const chords=[[50,57,62,66,69],[47,54,59,62,66],[43,50,55,59,62],[45,52,57,61,64]]; // D  Bm  G  A
+  function opening(){const t=AC.currentTime+.05;scale.forEach((n,i)=>bell(N(n),t+i*.085,.09,2.4));
+    [74,78,81,86].forEach(n=>bell(N(n),t+1.15,.07,4));}
+  function ambient(){let i=0;const step=()=>{if(!on)return;const t=AC.currentTime+.05;pad(chords[i%4].map(N),t,7.5);
+      for(let k=0;k<3;k++)if(Math.random()<.8)bell(N(scale[5+Math.floor(Math.random()*6)]),t+1+k*2.2+Math.random(),.035,3.2);
+      i++;ambT=setTimeout(step,8000);};step();}
+  function start(){if(started)return;started=true;try{init();}catch(e){return;}
+    btn.style.display="flex";place();opening();
+    if(au.readyState>0||au.networkState!==3){useFile=true;au.volume=0;au.play().then(()=>{au.pause();setTimeout(()=>{if(on&&useFile){au.play();fadeAu(.85,3000);}},1800);}).catch(()=>{useFile=false;setTimeout(ambient,1800);});}
+    else setTimeout(ambient,1800);}
+  function toggle(){if(!AC)return;on=!on;btn.classList.toggle("off",!on);
+    if(on){AC.resume();master.gain.setTargetAtTime(.9,AC.currentTime,.3);if(useFile){au.play();fadeAu(.85,800);}else ambient();}
+    else{clearTimeout(ambT);master.gain.setTargetAtTime(.0001,AC.currentTime,.25);if(useFile)fadeAu(0,500);}}
+  function place(){btn.style.right=Math.max(16,(innerWidth-440)/2+16)+"px";}
+  btn.addEventListener("click",e=>{e.stopPropagation();toggle();});addEventListener("resize",place);
+  document.addEventListener("visibilitychange",()=>{if(!AC)return;if(document.hidden){AC.suspend();if(useFile)au.pause();}else if(on){AC.resume();if(useFile)au.play();}});
+  return{start};
+})();
+
 /* ---------- gate ---------- */
 const gate=document.getElementById("gate"),curtains=document.getElementById("curtains");
-function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");
+function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
   setTimeout(()=>curtains.classList.add("open"),950);
   setTimeout(()=>gate.classList.add("gone"),1900);
   setTimeout(()=>{curtains.classList.add("gone");document.body.classList.remove("locked");petalBurst(30);startReveal();},3300);}
