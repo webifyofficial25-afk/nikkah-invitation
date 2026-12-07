@@ -224,6 +224,48 @@
   .petal.foil i{border-radius:1px;transform:rotate(45deg);background:linear-gradient(135deg,#fff4cc,#d9b25a 45%,#a07a2c 60%,#f5dc95);box-shadow:0 0 6px rgba(255,214,120,.7)}
   @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
   @keyframes flutter{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(65deg) rotateY(-50deg)}}
+
+  /* ---------- Mughal window hero ---------- */
+  #hero{padding:0 0 56px}
+  .jharokha{position:relative;height:430px;z-index:3}
+  .jharokha .jw{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(60,20,10,.18))}
+  .jharokha img{position:absolute;left:50%;bottom:10px;height:280px;z-index:2;transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(80,40,20,.25));will-change:transform}
+  .jharokha .floor{position:absolute;left:28%;right:28%;bottom:6px;height:16px;border-radius:50%;background:rgba(110,60,40,.18);filter:blur(4px);z-index:1}
+  .jharokha .lantern{top:6px;width:30px;z-index:4}
+  .jharokha .lantern.l{left:6px}.jharokha .lantern.r{right:6px;animation-delay:-2.4s}
+  .jharokha svg.bq{position:absolute;bottom:-34px;z-index:3;width:140px;height:140px}
+  .jharokha svg.bq.l{left:-6px}.jharokha svg.bq.r{right:-6px;transform:scaleX(-1)}
+  #hero .hero-inner{padding:44px 30px 0}
+  #hero .hero-inner .arabic{font-size:26px;color:var(--d2)}
+  #hero .getting{font-size:21px;margin-top:4px}
+  #hero .fullname{margin-top:10px}
+  #hero .amp{margin:4px 0 0}
+  #hero .orn{margin:16px auto 8px}
+  #hero .hero-date{margin-top:6px}
+
+  /* ---------- palace doors + medallion ---------- */
+  .door{background:var(--d3)}
+  .door .dz{position:absolute;inset:0;width:100%;height:100%}
+  .door .edge{width:4px;background:linear-gradient(90deg,#8f6b22,#f3dc9c,#8f6b22)}
+  #gate.open .door{transition-delay:.35s}
+  #gate.fadeout{opacity:0;transition:opacity .8s ease}
+  #gate .light{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;z-index:0;opacity:0;
+    background:radial-gradient(ellipse at 50% 50%,#fff7dc 0%,rgba(255,214,140,.85) 30%,rgba(255,190,100,.35) 60%,transparent 80%);transition:width 1.6s ease .3s,margin 1.6s ease .3s,opacity .5s ease .25s}
+  #gate.open .light{opacity:1;width:520px;margin-left:-260px}
+  #gate .top-text{top:4.5%;padding:0;background:none;border:0;box-shadow:none;width:100%;max-width:100%}
+  #gate .top-text .arabic{font-size:30px;color:#f3dc9c;text-shadow:0 0 14px rgba(255,210,120,.45),0 2px 4px rgba(0,0,0,.6)}
+  #gate .top-text .caps{font-size:10.5px;font-weight:600;letter-spacing:.3em;color:#e9d39a;margin-top:4px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+  #seal{width:250px;height:250px}
+  #seal .med{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6));animation:breathe 3.4s ease-in-out infinite}
+  #seal .spin{transform-box:view-box;transform-origin:125px 125px;animation:spin 36s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #seal .halo{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.38),rgba(255,214,130,0) 66%);animation:flicker 3s ease-in-out infinite}
+  #seal .tap{bottom:-54px}
+  #gate.open #seal{opacity:0;transform:translate(-50%,-50%) scale(1.22);filter:brightness(1.6)}
+  /* bismillah band */
+  .jhead{position:relative;height:92px;background:var(--d3);display:flex;align-items:center;justify-content:center;z-index:3;border-top:8px solid #c9a24e}
+  .jhead .pat{position:absolute;inset:0;width:100%;height:100%}
+  .jhead .arabic{position:relative;font-size:29px;color:#f3dc9c;text-shadow:0 0 14px rgba(255,210,120,.35)}
 </style>
 </head>
 <body class="locked">
@@ -319,37 +361,31 @@
 
 <canvas id="dust"></canvas>
 
-<!-- ====== CURTAINS ====== -->
-<div id="curtains"><div class="wrap">
-  <div class="drape l"><svg viewBox="0 0 220 900" preserveAspectRatio="none"><rect width="220" height="900" fill="url(#silk)"/><rect y="0" width="220" height="14" fill="url(#gGold)"/></svg></div>
-  <div class="drape r"><svg viewBox="0 0 220 900" preserveAspectRatio="none"><rect width="220" height="900" fill="url(#silk)"/><rect y="0" width="220" height="14" fill="url(#gGold)"/></svg></div>
-</div></div>
-
 <!-- ====== GATE ====== -->
 <div id="gate"><div class="wrap">
-  <div class="door l"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".38"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
-  <div class="door r"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".38"/></svg><div class="frame"></div><div class="knob"></div><div class="edge"></div></div>
+  <div class="light"></div>
+  <div class="door l"><svg class="dz" viewBox="0 0 200 860" preserveAspectRatio="none"></svg><div class="edge"></div></div>
+  <div class="door r"><svg class="dz" viewBox="0 0 200 860" preserveAspectRatio="none" style="transform:scaleX(-1)"></svg><div class="edge"></div></div>
   <div class="top-text"><div class="arabic">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div><div class="caps">You are invited to a Nikkah</div></div>
   <div id="seal" role="button" aria-label="Open invitation">
-    <div class="ring"></div>
-    <div class="inner">
-      <svg viewBox="0 0 210 262">
-        <path d="M105,4 C126,18 147,10 158,29 C179,31 187,52 181,69 C200,84 198,109 185,122 C200,138 198,163 181,174 C189,195 177,218 158,220 C150,241 125,245 105,258 C85,245 60,241 52,220 C33,218 21,195 29,174 C12,163 10,138 25,122 C12,109 10,84 29,69 C23,52 31,31 52,29 C63,10 84,18 105,4Z"
-          fill="#fdf8ec" stroke="url(#gGold)" stroke-width="3"/>
-        <path d="M105,22 C122,32 139,28 147,43 C163,47 167,61 163,74 C178,86 176,105 167,115 C178,129 176,148 163,156 C169,173 161,190 147,194 C139,211 122,215 105,224 C88,215 71,211 63,194 C49,190 41,173 47,156 C34,148 32,129 43,115 C34,105 32,86 47,74 C43,61 47,47 63,43 C71,28 88,32 105,22Z"
-          fill="none" stroke="#d6bf8c" stroke-width="1"/>
-        <g transform="translate(105,62)">
-          <use href="#leaf" x="-32" y="-12" width="13" height="26" transform="rotate(-48 -25 1)"/><use href="#leaf" x="19" y="-12" width="13" height="26" transform="rotate(48 25 1)"/>
-          <use href="#rose" x="-11" y="-11" width="22" height="22"/>
-        </g>
-      </svg>
-      <div class="txt">
-        <div class="mono"><span class="gold-text">T</span><i>&amp;</i><span class="gold-text">M</span></div>
-        <div class="small">THE NIKKAH OF</div>
-        <div class="small" style="margin-top:2px">TAYYAB &amp; MALIHA</div>
-        <div class="small" style="margin-top:8px;color:var(--gold-d)">02 · 01 · 2027</div>
-      </div>
-    </div>
+    <div class="halo"></div>
+    <svg class="med" viewBox="0 0 250 250">
+      <defs>
+        <path id="circT" d="M125,125 m-103,0 a103,103 0 1,1 206,0 a103,103 0 1,1 -206,0"/>
+        <radialGradient id="medG" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".35" stop-color="#e3c475"/><stop offset=".7" stop-color="#b08636"/><stop offset="1" stop-color="#6e4c16"/></radialGradient>
+        <radialGradient id="medIn" cx="42%" cy="36%" r="68%"><stop offset="0" stop-color="#9a3446"/><stop offset=".55" stop-color="#5c1826"/><stop offset="1" stop-color="#2e0a13"/></radialGradient>
+      </defs>
+      <circle cx="125" cy="125" r="121" fill="rgba(25,4,10,.6)" stroke="url(#gGold)" stroke-width="1.2"/>
+      <circle cx="125" cy="125" r="114" fill="none" stroke="rgba(227,198,127,.35)" stroke-width=".8"/>
+      <g class="spin"><text font-family="Cinzel, serif" font-size="10.5" font-weight="600" fill="#f3dc9c" textLength="640" lengthAdjust="spacing"><textPath href="#circT">THE NIKKAH OF TAYYAB NAEEM &amp; MALIHA NADEEM ✦ 02 · 01 · 2027 ✦</textPath></text></g>
+      <circle cx="125" cy="125" r="90" fill="url(#medG)" stroke="#6e4c16" stroke-width="1.5"/>
+      <circle cx="125" cy="125" r="84" fill="none" stroke="#7a5716" stroke-width="3.2" stroke-dasharray=".1 6.2" stroke-linecap="round"/>
+      <circle cx="125" cy="125" r="76" fill="url(#medIn)" stroke="#f3dc9c" stroke-width="1.6"/>
+      <circle cx="125" cy="125" r="70" fill="none" stroke="rgba(243,220,156,.45)" stroke-width=".8"/>
+      <path d="M129,78 A11,11 0 1 0 136,94 A9,9 0 1 1 129,78Z" fill="url(#gGold)"/>
+      <text x="125" y="140" text-anchor="middle" font-family="Cinzel Decorative, serif" font-weight="700" font-size="37" fill="url(#gGold)">T&amp;M</text>
+      <text x="125" y="163" text-anchor="middle" font-family="Cinzel, serif" font-size="8.5" letter-spacing="3" fill="#f3dc9c">02 · 01 · 2027</text>
+    </svg>
     <div class="tap">TAP TO OPEN</div>
   </div>
 </div></div>
@@ -359,50 +395,38 @@
   <!-- ====== HERO ====== -->
   <section id="hero">
     <svg class="pattern-bg" style="opacity:.06"><rect width="100%" height="100%" fill="url(#starInk)"/></svg>
-    <div class="valance">
-      <svg viewBox="0 0 440 120" preserveAspectRatio="none">
-        <rect width="440" height="12" fill="url(#gGold)"/>
-        <path d="M0,12 Q55,100 110,12 Q165,100 220,12 Q275,100 330,12 Q385,100 440,12 Z" fill="url(#silk)" stroke="#c9a24e"/>
-        <path d="M0,12 Q55,70 110,12 M110,12 Q165,70 220,12 M220,12 Q275,70 330,12 M330,12 Q385,70 440,12" fill="none" stroke="rgba(227,198,127,.35)"/>
-        <path d="M0,12 Q55,100 110,12 Q165,100 220,12 Q275,100 330,12 Q385,100 440,12" fill="none" stroke="url(#gGold)" stroke-width="1.5"/>
-        <g fill="url(#gGold)"><circle cx="110" cy="16" r="6"/><circle cx="220" cy="16" r="6"/><circle cx="330" cy="16" r="6"/></g>
+    <div class="jhead"><svg class="pat"><rect width="100%" height="100%" fill="url(#star)" opacity=".14"/></svg>
+      <div class="arabic rv blur">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div></div>
+    <div class="jharokha">
+      <svg class="jw" viewBox="0 0 390 430" preserveAspectRatio="none">
+        <defs><radialGradient id="jGlow" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#fffdf5"/><stop offset=".75" stop-color="#f7eedb"/><stop offset="1" stop-color="#efe0c0"/></radialGradient>
+          <clipPath id="jWall"><path d="M0,0 H390 V430 H350 V200 C350,170 336,160 326,150 C330,130 318,112 300,110 C300,88 284,72 264,74 C256,52 236,40 214,46 C206,30 184,30 176,46 C154,40 134,52 126,74 C106,72 90,88 90,110 C72,112 60,130 64,150 C54,160 40,170 40,200 V430 H0Z"/></clipPath></defs>
+        <path d="M0,0 H390 V430 H350 V200 C350,170 336,160 326,150 C330,130 318,112 300,110 C300,88 284,72 264,74 C256,52 236,40 214,46 C206,30 184,30 176,46 C154,40 134,52 126,74 C106,72 90,88 90,110 C72,112 60,130 64,150 C54,160 40,170 40,200 V430 H0Z" fill="var(--d3)"/>
+        <rect width="390" height="430" fill="url(#star)" opacity=".14" clip-path="url(#jWall)"/>
+        <path d="M350,430 V200 C350,170 336,160 326,150 C330,130 318,112 300,110 C300,88 284,72 264,74 C256,52 236,40 214,46 C206,30 184,30 176,46 C154,40 134,52 126,74 C106,72 90,88 90,110 C72,112 60,130 64,150 C54,160 40,170 40,200 V430" fill="url(#jGlow)" stroke="url(#gGold)" stroke-width="3.2"/>
+        <path d="M340,430 V204 C340,178 326,168 316,158 C318,140 308,124 292,122 C290,100 276,88 258,88 C250,68 232,58 214,62 C206,48 184,48 176,62 C158,58 140,68 132,88 C114,88 100,100 98,122 C82,124 72,140 74,158 C64,168 50,178 50,204 V430" fill="none" stroke="rgba(201,162,78,.55)" stroke-width="1"/>
+        <circle cx="195" cy="22" r="4" fill="url(#gGold)"/><path d="M195,12 V0" stroke="url(#gGold)" stroke-width="2"/>
       </svg>
+      <svg class="lantern l" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
+      <svg class="lantern r" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
+      <div class="floor"></div>
+      <img id="coupleImg" src="assets/couple.png" alt="Tayyab Naeem and Maliha Nadeem">
+      <svg class="bq l" viewBox="0 0 150 150" id="bqL"></svg>
+      <svg class="bq r" viewBox="0 0 150 150" id="bqR"></svg>
     </div>
-    <svg class="larian" id="larian" viewBox="0 0 440 240" preserveAspectRatio="xMidYMin meet"></svg>
-    <svg class="moon rv zoom" viewBox="0 0 28 28"><path d="M18,2 A12,12 0 1 0 26,20 A10,10 0 1 1 18,2Z" fill="url(#gGold)"/><path d="M24,6 l1,2.4 2.4,.2 -1.9,1.5 .7,2.4 -2.2,-1.4 -2.2,1.4 .7,-2.4 -1.9,-1.5 2.4,-.2z" fill="#d9bd7c"/></svg>
-    <svg class="side-drape l" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
-    <svg class="side-drape r" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
 
     <div class="hero-inner">
-      <div class="arabic rv blur">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
       <div class="caps kicker rv up">Nikkah Ceremony</div>
-      <div class="getting rv up">We invite you<br>to the Nikkah of</div>
-      <svg class="orn rv"><use href="#ornament"/></svg>
+      <div class="getting rv up">We invite you to the Nikkah of</div>
       <div class="fullname gold-text rv zoom">Tayyab Naeem</div>
       <div class="amp rv zoom">&amp;</div>
       <div class="fullname gold-text rv zoom">Maliha Nadeem</div>
+      <svg class="orn rv"><use href="#ornament"/></svg>
       <div class="hero-date rv up">
         <div class="side">SATURDAY</div>
         <div class="mid"><b class="gold-text">02</b><span>JAN 2027</span></div>
         <div class="side">4:00 PM</div>
       </div>
-    </div>
-
-    <div class="stage rv up">
-      <svg class="mihrab" viewBox="0 0 290 420">
-        <defs><radialGradient id="mihIn" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".7" stop-color="#f5ebd9"/><stop offset="1" stop-color="#eadcbf"/></radialGradient></defs>
-        <path d="M14,418 V170 C14,95 78,46 145,10 C212,46 276,95 276,170 V418Z" fill="url(#mihIn)"/>
-        <path d="M14,418 V170 C14,95 78,46 145,10 C212,46 276,95 276,170 V418" fill="none" stroke="url(#gGold)" stroke-width="3"/>
-        <path d="M26,418 V174 C26,104 86,60 145,26 C204,60 264,104 264,174 V418" fill="none" stroke="#dcc58f" stroke-width="1"/>
-        <rect x="26" y="174" width="238" height="244" fill="url(#starInk)" opacity=".05"/>
-        <path d="M145,10 V0" stroke="url(#gGold)" stroke-width="2"/><circle cx="145" cy="-2" r="0"/>
-      </svg>
-      <svg class="lantern s l" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
-      <svg class="lantern s r" viewBox="0 0 60 200" overflow="visible"><use href="#lantern"/></svg>
-      <div class="floor"></div>
-      <img id="coupleImg" src="assets/couple.png" alt="Tayyab Naeem and Maliha Nadeem">
-      <svg class="bq l" viewBox="0 0 150 150" id="bqL"></svg>
-      <svg class="bq r" viewBox="0 0 150 150" id="bqR"></svg>
     </div>
   </section>
 
@@ -535,7 +559,7 @@ bouquet(document.getElementById("bqL"),70,100,10,38,3);
 bouquet(document.getElementById("bqR"),70,100,10,38,4);
 
 /* ---------- phoolon ki larian (hanging flower strings) ---------- */
-(function(){const svg=document.getElementById("larian");let h="";
+(function(){const svg=document.getElementById("larian");if(!svg)return;let h="";
   const hem=x=>{const seg=Math.floor(x/110),t=(x-seg*110)/110;return 12+2*t*(1-t)*88*.98;};
   const strands=[[74,118,0],[110,168,1],[150,96,2],[290,96,3],[330,168,4],[366,118,5]];
   strands.forEach(([x,len,k])=>{const y0=hem(x)-2;let g=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+len}" stroke="#c9a24e" stroke-width=".6"/>`;
@@ -597,11 +621,29 @@ const Snd=(function(){
 })();
 
 /* ---------- gate ---------- */
-const gate=document.getElementById("gate"),curtains=document.getElementById("curtains");
+const gate=document.getElementById("gate");
+/* carved palace doors */
+(function(){let h=`<defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="var(--d4)"/><stop offset=".35" stop-color="var(--d2)"/><stop offset=".7" stop-color="var(--d3)"/><stop offset="1" stop-color="var(--d4)"/></linearGradient>
+    <radialGradient id="stud" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#c9a24e"/><stop offset="1" stop-color="#5e400f"/></radialGradient></defs>
+  <rect width="200" height="860" fill="url(#wood)"/>
+  <rect x="8" y="8" width="184" height="844" fill="none" stroke="url(#gGold)" stroke-width="1.6"/>
+  <rect x="14" y="14" width="172" height="832" fill="none" stroke="rgba(227,198,127,.38)" stroke-width=".8"/>
+  <path d="M14,150 H186 M14,156 H186" stroke="url(#gGold)" stroke-width="1"/>
+  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="var(--d4)"/>
+  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="url(#star)" opacity=".55"/>
+  <path d="M30,470 V250 Q30,226 50,220 Q52,198 74,196 Q84,176 100,176 Q116,176 126,196 Q148,198 150,220 Q170,226 170,250 V470Z" fill="none" stroke="url(#gGold)" stroke-width="2.2"/>
+  <path d="M38,462 V254 Q38,234 56,228 Q58,208 78,205 Q88,186 100,186 Q112,186 122,205 Q142,208 144,228 Q162,234 162,254 V462Z" fill="none" stroke="rgba(227,198,127,.5)" stroke-width=".8"/>
+  <rect x="30" y="520" width="140" height="290" fill="none" stroke="url(#gGold)" stroke-width="1.8"/>
+  <rect x="38" y="528" width="124" height="274" fill="none" stroke="rgba(227,198,127,.45)" stroke-width=".8"/>
+  <g transform="translate(100 665)" fill="none" stroke="url(#gGold)" stroke-width="1.6"><rect x="-26" y="-26" width="52" height="52"/><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/><circle r="15"/><circle r="5" fill="url(#gGold)"/></g>`;
+  for(let x=30;x<=170;x+=14){h+=`<circle cx="${x}" cy="495" r="3.3" fill="url(#stud)"/><circle cx="${x}" cy="832" r="3.3" fill="url(#stud)"/>`;}
+  for(let y=176;y<=820;y+=26){h+=`<circle cx="21" cy="${y}" r="3" fill="url(#stud)"/><circle cx="179" cy="${y}" r="3" fill="url(#stud)"/>`;}
+  h+=`<circle cx="174" cy="492" r="8" fill="url(#stud)"/><circle cx="174" cy="516" r="18" fill="none" stroke="#5e400f" stroke-width="6"/><circle cx="174" cy="516" r="18" fill="none" stroke="url(#gGold)" stroke-width="4"/>`;
+  document.querySelectorAll(".door .dz").forEach(d=>d.innerHTML=h);})();
 function openInvite(){if(gate.classList.contains("open"))return;gate.classList.add("open");Snd.start();
-  setTimeout(()=>curtains.classList.add("open"),950);
-  setTimeout(()=>gate.classList.add("gone"),1900);
-  setTimeout(()=>{curtains.classList.add("gone");document.body.classList.remove("locked");petalBurst(30);startReveal();},3300);}
+  setTimeout(()=>{document.body.classList.remove("locked");petalBurst(30);startReveal();},1700);
+  setTimeout(()=>gate.classList.add("fadeout"),1900);
+  setTimeout(()=>gate.classList.add("gone"),2700);}
 gate.addEventListener("click",openInvite);
 
 /* ---------- reveals ---------- */
