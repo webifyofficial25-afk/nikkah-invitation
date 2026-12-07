@@ -114,15 +114,9 @@
   @keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
   .flame{transform-box:fill-box;transform-origin:50% 90%;animation:flame 1.6s ease-in-out infinite}
   @keyframes flame{0%,100%{transform:scale(1,1);opacity:.95}30%{transform:scale(.92,1.08);opacity:1}55%{transform:scale(1.05,.94);opacity:.85}80%{transform:scale(.97,1.04)}}
-  .chand{position:absolute;top:6px;left:50%;width:230px;height:230px;margin-left:-115px;z-index:5;transform-origin:50% 0;animation:chsway 7s ease-in-out infinite;
-         filter:drop-shadow(0 8px 10px rgba(60,30,0,.22))}
-  @keyframes chsway{0%,100%{transform:rotate(.8deg)}50%{transform:rotate(-.8deg)}}
-  .chand .cglow{animation:flicker 2.2s ease-in-out infinite}
-  .chand .cx{animation:twinkle 3s ease-in-out infinite}
-  @keyframes twinkle{0%,100%{opacity:.85}50%{opacity:1;filter:brightness(1.35)}}
   @keyframes flicker{0%,100%{opacity:.85}45%{opacity:1}60%{opacity:.7}}
-  .moon{position:absolute;top:128px;left:50%;margin-left:-14px;width:28px;height:28px;z-index:4}
-  .hero-inner{position:relative;z-index:4;padding:192px 40px 0}
+  .moon{position:absolute;top:104px;left:50%;margin-left:-14px;width:28px;height:28px;z-index:4}
+  .hero-inner{position:relative;z-index:4;padding:122px 40px 0}
   .hero-inner .arabic{font-size:28px;color:var(--em);line-height:1.6}
   .kicker{font-size:11px;margin-top:10px;color:var(--gold-d)}
   .getting{font-size:23px;font-style:italic;color:var(--ink-soft);margin-top:6px}
@@ -377,7 +371,7 @@
         <g fill="url(#gGold)"><circle cx="110" cy="16" r="6"/><circle cx="220" cy="16" r="6"/><circle cx="330" cy="16" r="6"/></g>
       </svg>
     </div>
-    <svg class="chand" id="chand" viewBox="0 0 200 200" overflow="visible"></svg>
+    <svg class="moon rv zoom" viewBox="0 0 28 28"><path d="M18,2 A12,12 0 1 0 26,20 A10,10 0 1 1 18,2Z" fill="url(#gGold)"/><path d="M24,6 l1,2.4 2.4,.2 -1.9,1.5 .7,2.4 -2.2,-1.4 -2.2,1.4 .7,-2.4 -1.9,-1.5 2.4,-.2z" fill="#d9bd7c"/></svg>
     <svg class="side-drape l" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
     <svg class="side-drape r" viewBox="0 0 58 560" preserveAspectRatio="none"><path d="M0,0 H46 C56,130 28,280 42,410 C48,470 58,510 52,560 H0Z" fill="url(#silk)" stroke="#c9a24e"/><path d="M14,0 C20,150 8,320 20,560 M30,0 C38,160 22,320 36,540" stroke="rgba(227,198,127,.3)" fill="none"/></svg>
 
@@ -542,47 +536,6 @@ function bouquet(svg,cx,cy,n,spread,seed){
 }
 bouquet(document.getElementById("bqL"),70,100,10,38,3);
 bouquet(document.getElementById("bqR"),70,100,10,38,4);
-
-/* ---------- chandelier ---------- */
-(function(){const svg=document.getElementById("chand"),NS="http://www.w3.org/2000/svg";let h="";
-  const P=(d,f,extra="")=>h+=`<path d="${d}" fill="${f}" ${extra}/>`;
-  const crystal=(x,y,s,dl)=>h+=`<path class="cx" style="animation-delay:${dl}s" d="M${x},${y-s} L${x+s*.6},${y} L${x},${y+s*1.4} L${x-s*.6},${y}Z" fill="url(#crys)" stroke="rgba(120,130,160,.75)" stroke-width=".45"/>`;
-  const bead=(x,y,r)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#crys)" stroke="rgba(120,130,160,.7)" stroke-width=".35"/>`;
-  const swag=(x1,y1,cx,cy,x2,y2,n)=>{for(let i=1;i<n;i++){const t=i/n,x=(1-t)**2*x1+2*(1-t)*t*cx+t*t*x2,y=(1-t)**2*y1+2*(1-t)*t*cy+t*t*y2;bead(x,y,1.5);}};
-  const drop=(x,y,n,dl)=>{for(let i=0;i<n;i++)bead(x,y+i*4,1.2);crystal(x,y+n*4+3,4,dl);};
-  const candle=(x,y,sc)=>{h+=`<circle class="cglow" cx="${x}" cy="${y-22*sc}" r="${16*sc}" fill="url(#lglow)"/>`;
-    h+=`<ellipse cx="${x}" cy="${y}" rx="${9*sc}" ry="${2.6*sc}" fill="url(#brass)"/>`;
-    P(`M${x-6*sc},${y} Q${x},${y+8*sc} ${x+6*sc},${y}Z`,"url(#brass)");
-    h+=`<rect x="${x-3*sc}" y="${y-17*sc}" width="${6*sc}" height="${17*sc}" rx="${1*sc}" fill="url(#candleG)"/>`;
-    h+=`<g class="flame"><path d="M${x},${y-28*sc} C${x+3*sc},${y-24*sc} ${x+3.2*sc},${y-20*sc} ${x},${y-17.5*sc} C${x-3.2*sc},${y-20*sc} ${x-3*sc},${y-24*sc} ${x},${y-28*sc}Z" fill="url(#flameG)"/></g>`;};
-  const arm=(x,y,back)=>{const sx=x<100?-1:1,o=back?.75:1;
-    h+=`<path d="M${100+sx*6},${112} C${100+sx*22},${134} ${x-sx*4},${132} ${x},${y+10} " fill="none" stroke="url(#brass)" stroke-width="${3*o}" stroke-linecap="round" opacity="${back?.85:1}"/>`;
-    h+=`<path d="M${x},${y+10} V${y+2}" stroke="url(#brass)" stroke-width="${2.4*o}"/>`;};
-  // chain + canopy
-  for(let y=2;y<44;y+=9)h+=`<ellipse cx="100" cy="${y}" rx="${(y/9)%2<1?2.2:.9}" ry="3.6" fill="none" stroke="url(#brass)" stroke-width="1.3"/>`;
-  h+=`<circle cx="100" cy="48" r="3.4" fill="none" stroke="url(#brass)" stroke-width="1.4"/>`;
-  // back arms + candles
-  [[66,82],[134,82]].forEach(([x,y])=>{arm(x,y,1);candle(x,y,.78);});
-  swag(66,90,100,118,134,90,9);
-  // stem
-  h+=`<rect x="97" y="52" width="6" height="46" rx="2" fill="url(#brass)"/>`;
-  [[62,5,2.6],[74,7,3.4],[88,6,3]].forEach(([y,rx,ry])=>h+=`<ellipse cx="100" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#brass)"/>`);
-  // bowl
-  P("M76,100 Q100,92 124,100 Q121,120 100,128 Q79,120 76,100Z","url(#brass)");
-  P("M80,101 Q100,95 120,101","none",'stroke="#f7e2a2" stroke-width=".8"');
-  h+=`<ellipse cx="100" cy="100" rx="24" ry="4" fill="url(#brass)"/>`;
-  // front arms + candles
-  [[34,90],[166,90]].forEach(([x,y])=>{arm(x,y,0);candle(x,y,1);});
-  arm(100,108,0);
-  // swags + drops
-  swag(34,100,66,138,100,128,10);swag(166,100,134,138,100,128,10);
-  swag(34,100,60,124,76,106,6);swag(166,100,140,124,124,106,6);
-  drop(34,102,3,0);drop(166,102,3,1.2);drop(66,92,2,.6);drop(134,92,2,1.8);
-  // bottom finial + big crystal
-  P("M100,128 L95,138 Q100,152 105,138Z","url(#brass)");
-  for(let i=0;i<4;i++)bead(100,154+i*4.4,1.5);crystal(100,178,7,.9);
-  crystal(84,140,3.4,2.1);crystal(116,140,3.4,.3);
-  svg.innerHTML=h;})();
 
 /* ---------- gold dust ---------- */
 const dust=document.getElementById("dust"),dc=dust.getContext("2d");let parts=[];
